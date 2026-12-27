@@ -1,0 +1,1412 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>CareerTrail — Offline preview</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CiA8cmVjdCB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHJ4PSIxNCIgZmlsbD0iIzY4NTBkNyIvPgogPHBhdGggZD0ibTI0IDUgNiAxMyAxMyA2LTEzIDYtNiAxMy02LTEzLTEzLTYgMTMtNnoiIGZpbGw9IiNmZmYiLz4KIDxwYXRoIGQ9Im0yNCAxNSAzIDktMyA5LTMtOXoiIGZpbGw9IiM5NDdhZmYiLz4KPC9zdmc+Cg=="><style>:root{font-family:Inter,"Segoe UI",Arial,sans-serif;color:#25243a;background:#f8f7f5;font-synthesis:none;--ink:#25243a;--muted:#666577;--line:#e7e3e8;--purple:#6550d5;--deep:#5140b8;--lav:#eee9ff;--paper:#fff;--side:240px}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px}
+button,input,select,textarea{font:inherit}
+button,a,select{ -webkit-tap-highlight-color:transparent }
+button{cursor:pointer;color:inherit}
+button:disabled{cursor:not-allowed;opacity:.55}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #9d8af4;outline-offset:3px}
+a{color:var(--deep)}
+svg{flex-shrink:0;vertical-align:middle}
+.shell{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);background:#fffefd;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:5;padding:27px 16px 19px;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px 31px;cursor:pointer;background:none;border:0;text-align:left}
+.brandmark{width:39px;height:39px;border-radius:12px;background:linear-gradient(145deg,#896eff,#5b43cb);display:grid;place-items:center;box-shadow:0 4px 9px #6b50d32c;color:white}
+.brand strong{font-size:23px;letter-spacing:-1.25px;line-height:1.05;display:block;font-weight:760}
+.brand small{font-size:9px;letter-spacing:1.65px;font-weight:750;color:#77738b;display:block;margin-top:4px}
+.nav-label{font-size:10px;font-weight:750;letter-spacing:1.5px;color:#777489;padding:0 12px;margin:0 0 10px;text-transform:uppercase}
+.nav{display:grid;gap:4px}
+.nav button{border:0;background:transparent;display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;text-align:left;font-weight:600;font-size:14px;color:#535165;min-height:43px}
+.nav button:hover{background:#f4f0ff;color:var(--deep)}
+.nav button.active{background:#eae4ff;color:#4f3bb5;font-weight:700}
+.nav button.active:after{content:"";height:7px;width:7px;border-radius:50%;background:#745be5;margin-left:auto}
+.nav-sep{border:0;border-top:1px solid var(--line);margin:20px 8px}
+.side-bottom{margin-top:auto;padding-top:20px}
+.pass-card{background:#f3efff;border:1px solid #e2d9ff;border-radius:15px;padding:15px 13px;text-align:left;width:100%}
+.pass-card .pass-title{display:flex;align-items:center;gap:7px;color:#5640b5;font-size:13px;font-weight:750}
+.pass-card p{color:#625a79;font-size:12px;line-height:1.45;margin:7px 0 0}
+.main{margin-left:var(--side);min-width:0}
+.topbar{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 36px;background:#fffefd;gap:14px}
+.crumb,.top-actions{display:flex;align-items:center;gap:10px}
+.crumb{color:#716e80;font-size:14px;white-space:nowrap}
+.crumb strong{color:var(--ink);font-weight:700}
+.top-actions{gap:9px}
+.select-wrap,.profile-btn,.icon-btn{border:1px solid var(--line);background:white;border-radius:10px;display:flex;align-items:center;gap:8px;color:#514e64;min-height:38px;padding:0 11px;font-size:13px;font-weight:600}
+.select-wrap select{border:0;background:transparent;color:var(--ink);cursor:pointer;max-width:125px;outline-offset:0}
+.profile-btn .avatar{width:25px;height:25px;display:grid;place-items:center;background:#e8e0ff;border-radius:50%;color:#5140b8;font-weight:750}
+.menu-btn{display:none}
+.content{padding:30px 36px 52px;max-width:1530px;margin:auto}
+.hero{min-height:285px;border-radius:22px;position:relative;overflow:hidden;display:flex;align-items:center;background:linear-gradient(110deg,#eee7ff 0%,#eae2ff 60%,#e0d5ff 100%);border:1px solid #ded2ff}
+.hero-copy{position:relative;z-index:1;padding:30px 34px;max-width:59%}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:10px;letter-spacing:1.35px;font-weight:800;text-transform:uppercase;color:#5941b4;background:#f9f6ff;border:1px solid #d8cbff;border-radius:50px;padding:6px 10px}
+.hero h1{font-size:clamp(34px,4vw,60px);line-height:1.04;letter-spacing:-2.8px;margin:15px 0 9px;color:#26203f;font-weight:780}
+.hero p{font-size:16px;line-height:1.55;color:#554b70;margin:0 0 20px;max-width:480px}
+.hero-art{position:absolute;right:0;bottom:0;width:46%;height:100%;object-fit:contain;object-position:center right;pointer-events:none}
+.btn{border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;min-height:42px;padding:0 16px;font-weight:700;font-size:14px;text-decoration:none;line-height:1.3}
+.btn.primary{background:var(--purple);color:white;box-shadow:0 3px 5px #5940ba25}
+.btn.primary:hover{background:var(--deep)}
+.btn.secondary{background:#ffffffa8;color:#44347f;border-color:#d4c6ff}
+.btn.secondary:hover,.btn.ghost:hover{background:#f0ebff}
+.btn.ghost{border-color:var(--line);background:#fff;color:#514b68}
+.btn.small{min-height:34px;font-size:13px;padding:0 12px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.section{margin-top:32px}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+h1,h2,h3,p{overflow-wrap:anywhere}
+h2{font-size:clamp(24px,2.35vw,34px);letter-spacing:-1.25px;line-height:1.2;margin:0 0 5px;font-weight:750}
+h3{font-size:19px;letter-spacing:-.5px;line-height:1.3;margin:0;font-weight:720}
+.muted,.section-head p,.page-head p{color:var(--muted);line-height:1.55;margin:0;font-size:14px}
+.searchbox{display:flex;align-items:center;gap:9px;border:1px solid #dedbe4;border-radius:11px;background:white;padding:0 12px;height:42px;color:#77728c;min-width:225px}
+.searchbox input{border:0;outline:0;background:transparent;width:100%;color:var(--ink);font-size:14px;min-width:0}
+.filters{display:flex;gap:7px;overflow:auto;padding:1px 0 8px;margin-bottom:9px;scrollbar-width:thin}
+.chip{border:1px solid #e1dfe5;border-radius:30px;background:#fffefd;padding:8px 13px;white-space:nowrap;font-size:13px;color:#5f5a70;font-weight:600}
+.chip.active{background:#30284e;color:#fff;border-color:#30284e}
+.career-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.career-card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:0 2px 5px #30284e06}
+.career-card{padding:19px;display:flex;flex-direction:column;min-height:216px;transition:transform .16s,box-shadow .16s,border-color .16s}
+.career-card:hover{transform:translateY(-2px);border-color:#cfc2fb;box-shadow:0 7px 20px #3a265710}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:15px}
+.career-icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center}
+.tag{display:inline-flex;align-items:center;border-radius:30px;font-size:11px;font-weight:700;padding:5px 9px;background:#f3f0f8;color:#605773;white-space:nowrap}
+.career-card h3{margin-bottom:5px}
+.route-text{font-size:13px;color:var(--muted);line-height:1.45;margin:0 0 12px}
+.card-foot{margin-top:auto;border-top:1px solid #f0edf1;padding-top:11px}
+.text-btn{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:var(--deep);font-weight:700;font-size:13px;padding:2px 0;text-align:left}
+.text-btn:hover{text-decoration:underline}
+.page-head{margin:0 0 23px}
+.page-head h1{font-size:clamp(30px,3.6vw,48px);letter-spacing:-2px;line-height:1.13;margin:7px 0 8px}
+.panel{padding:22px}
+.stack{display:grid;gap:15px}
+.two-col{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr);gap:17px;align-items:start}
+.mini-label{color:#6b5aae;font-size:11px;letter-spacing:1.15px;font-weight:800;text-transform:uppercase}
+.route-banner{background:linear-gradient(120deg,#f1ebff,#faf7ff);border:1px solid #ded3ff;border-radius:18px;padding:22px;display:flex;gap:16px;align-items:center;margin-bottom:17px}
+.route-banner .career-icon{width:62px;height:62px}
+.step{display:flex;align-items:flex-start;gap:14px;padding:17px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step-number{width:35px;height:35px;background:#eee8ff;color:#5943bd;display:grid;place-items:center;border-radius:12px;font-weight:750;flex-shrink:0}
+.step-body{flex:1;min-width:0}
+.step-body p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.5}
+.progress-track{height:8px;background:#ebe7f1;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;background:#755de2;border-radius:20px}
+.notice{border:1px solid #ded4ff;background:#f5f1ff;color:#524583;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.55}
+.notice.warm{background:#fff6e7;border-color:#f1dcae;color:#79571c}
+.notice.good{background:#eaf8ef;border-color:#c9e7d3;color:#285d42}
+.field{display:grid;gap:6px;margin:13px 0}
+.field label,.field-label{font-weight:700;font-size:13px;color:#444057}
+.field input,.field select,.field textarea,.chat-form input,.field-input{width:100%;border:1px solid #dcd7e3;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);min-height:42px}
+textarea{resize:vertical;min-height:100px}
+.check-line{display:flex;align-items:flex-start;gap:9px;font-size:14px;line-height:1.5;color:#514e64}
+input[type=checkbox],input[type=radio]{accent-color:var(--purple)}
+.option{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;line-height:1.45;font-size:14px;cursor:pointer}
+.option:has(input:checked){border-color:#927bec;background:#f3efff}
+.option input{margin:3px 0 0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 17px}
+.tabs .chip{border-radius:10px}
+.lesson-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.player{background:#262047;border-radius:16px;overflow:hidden;color:#fff;margin:16px 0}
+.player canvas{display:block;width:100%;aspect-ratio:16/8.3;background:#262047}
+.player-controls{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#332a59;flex-wrap:wrap}
+.player-controls button{border:1px solid #655a88;background:#483e70;color:white;border-radius:9px;padding:7px 10px;display:flex;align-items:center;gap:6px;font-size:12px}
+.player-controls input[type=range]{flex:1;min-width:70px;accent-color:#ac97ff}
+.player-controls span{font-size:12px;color:#e2daff}
+.chat-log{display:grid;gap:13px;max-height:55vh;overflow:auto;padding:4px 0 14px}
+.bubble{padding:12px 15px;border-radius:14px;line-height:1.55;white-space:pre-wrap;font-size:14px;max-width:90%;overflow-wrap:anywhere}
+.bubble.user{background:#eee8ff;color:#3e307e;margin-left:auto;border-bottom-right-radius:3px}
+.bubble.bot{background:#f5f3f7;color:#38344b;border-bottom-left-radius:3px}
+.bubble small{display:block;color:#716b84;font-weight:700;margin-bottom:4px;font-size:11px}
+.chat-form{display:flex;gap:8px;margin-top:12px}
+.chat-form input{flex:1;min-width:0}
+.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric strong{display:block;font-size:29px;letter-spacing:-1px;margin-top:4px}
+.empty{padding:35px 20px;text-align:center}
+.empty .career-icon{margin:0 auto 14px}
+.empty p{margin:8px auto 16px;max-width:460px}
+.modal-backdrop{position:fixed;inset:0;background:#211b38a0;z-index:10;display:grid;place-items:center;padding:18px}
+.modal{width:min(100%,480px);max-height:90vh;overflow:auto;background:#fff;border-radius:19px;padding:23px;box-shadow:0 20px 80px #211b3840}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.icon-btn{padding:8px;justify-content:center}
+#toast{position:fixed;right:22px;bottom:20px;z-index:20;background:#30284e;color:white;border-radius:11px;padding:12px 16px;font-size:14px;max-width:min(400px,90vw);box-shadow:0 5px 20px #221b3630;display:none}
+#toast.show{display:block}
+.loading{padding:40px;color:var(--muted)}
+.mobile-overlay{display:none}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.table-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.table-row:last-child{border-bottom:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1500px){.content{padding:36px 48px}.topbar{padding:0 48px}.hero{min-height:325px}}
+@media(max-width:1100px){:root{--side:205px}.content{padding:24px}.topbar{padding:0 24px}.sidebar{padding-left:12px;padding-right:12px}.hero-copy{padding:25px;max-width:61%}.hero-art{width:42%}.career-card{padding:15px}.career-grid{gap:11px}.hero .btn{padding:0 11px}}
+@media(max-width:850px){:root{--side:0px}.sidebar{width:240px;transform:translateX(-100%);transition:transform .2s;box-shadow:none}.sidebar.open{transform:translateX(0);box-shadow:10px 0 40px #251e3c25}.mobile-overlay.open{display:block;position:fixed;inset:0;background:#211b3860;z-index:4}.menu-btn{display:flex}.topbar{height:62px}.career-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.side-bottom{padding-top:12px}}
+@media(max-width:580px){.content{padding:16px 14px 36px}.topbar{padding:0 14px}.crumb>span,.crumb>svg,.profile-btn .profile-label{display:none}.top-actions{gap:5px}.select-wrap{padding:0 6px;gap:3px}.hero{min-height:0;display:block;padding-bottom:115px}.hero-copy{max-width:100%;padding:21px}.hero h1{letter-spacing:-1.7px}.hero p{font-size:14px}.hero-art{height:130px;width:240px;right:5px;bottom:0}.hero .actions{gap:6px}.hero .btn{font-size:12px;min-height:37px}.section{margin-top:24px}.section-head{align-items:stretch;flex-direction:column;gap:10px}.searchbox{min-width:0;width:100%}.career-grid{grid-template-columns:1fr}.career-card{min-height:0}.two-col{grid-template-columns:1fr}.metric-grid{grid-template-columns:1fr}.panel{padding:16px}.route-banner{padding:15px}.chat-form .btn{padding:0 10px}.sidebar{overflow:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head>
+<body><div id="app"><div class="loading">Opening CareerTrail…</div></div><div id="modal-root"></div>
+<div id="toast" role="status" aria-live="polite"></div><script>(()=>{const factories={"public/offline-adapter.mjs":(exports,load)=>{
+const { findCareer } = load("lib/careers.mjs");
+const { aptitude, lessonFor, feedbackFor, localTutor } = load("lib/learning.mjs");
+const { validFit } = load("lib/fit.mjs");
+// Local-only preview. It never contacts a server or collects payments.
+function installOffline() {
+  window.CAREERTRAIL_STANDALONE=true;
+  const key='careertrail-offline-v1';
+  let profile;
+  try { profile=JSON.parse(localStorage.getItem(key) || 'null'); } catch {}
+  if(!profile || !profile.progress || !Array.isArray(profile.chats)) {
+    profile={id:'LOCAL',age:'16-18',level:'beginner',language:'en',aiConsent:false,
+      selected:null,progress:{},chats:[],custom:[],paid:false,chatCount:0,aptitudeResult:null,fit:null};
+  }
+  const save=()=>{try { localStorage.setItem(key,JSON.stringify(profile)); } catch {}};
+  const result=(data,status=200)=>new Response(JSON.stringify(data),{
+    status,headers:{'Content-Type':'application/json'}
+  });
+  window.fetch=async (url,options={})=>{
+    const path=String(url).replace(/^\/api\//,'');
+    let b={};try { b=JSON.parse(options.body || '{}'); } catch {}
+    const fail=message=>result({error:message},400);
+    if(path==='bootstrap')return result({profile,config:{aiAvailable:false,paymentsEnabled:false,paymentUrl:'',price:20}});
+    if(path==='preferences') {
+      if(['13-15','16-18','19+'].includes(b.age))profile.age=b.age;
+      if(['beginner','intermediate','advanced'].includes(b.level))profile.level=b.level;
+      if(['en','hi','hinglish'].includes(b.language))profile.language=b.language;
+      profile.aiConsent=false;
+    } else if(path==='select') {
+      if(!findCareer(b.career))return fail('Career not found.');
+      profile.selected=b.career;
+    } else if(path==='fit') {
+      if(!validFit(b))return fail('Complete all finder questions.');
+      profile.fit={interest:b.interest,activity:b.activity,study:b.study};
+    } else if(path==='complete') {
+      const c=findCareer(b.career),s=Number(b.stage);
+      if(!c || !Number.isInteger(s) || s<0 || s>2)return fail('Invalid lesson.');
+      const done=profile.progress[c.id] || [];
+      if(s>0 && !done.includes(s-1))return fail('Complete the previous lesson first.');
+      if(b.answer!==lessonFor(c,s).correct)return fail('Try the knowledge check again.');
+      if(typeof b.response!=='string' || b.response.trim().length<15)return fail('Write at least 15 characters.');
+      profile.progress[c.id]=[...new Set([...done,s])];save();
+      return result({profile,feedback:feedbackFor(c,s,b.response,profile.language)});
+    } else if(path==='aptitude') {
+      if(!Array.isArray(b.answers) || b.answers.length!==aptitude.length)return fail('Complete the check first.');
+      const skills={};
+      aptitude.forEach((q,i)=>{
+        skills[q.skill] ||= {correct:0,total:0};skills[q.skill].total++;
+        if(b.answers[i]===q.correct)skills[q.skill].correct++;
+      });
+      profile.aptitudeResult={skills,score:aptitude.filter((q,i)=>q.correct===b.answers[i]).length};
+    } else if(path==='chat') {
+      const c=findCareer(b.career);
+      if(!c || typeof b.message!=='string' || !b.message.trim())return fail('Choose a career and enter a question.');
+      const stage=Math.min(2,(profile.progress[c.id] || []).length);
+      profile.chats.push({career:c.id,message:b.message,reply:localTutor(c,b.message,stage,profile.language),source:'Lesson library'});
+      profile.chats=profile.chats.slice(-30);profile.chatCount++;
+    } else return fail('This feature needs the full website server.');
+    save();return result({profile});
+  };
+}
+
+Object.assign(exports,{installOffline});
+},
+"lib/careers.mjs":(exports,load)=>{
+// Each route is illustrative. Local entry requirements vary.
+const rows = [
+  ['Data Analyst','Technology','BSc Statistics / BCA / degree or skills route','Spreadsheets|A spreadsheet organizes values into rows and columns for calculations.','Data cleaning|Cleaning means finding and correcting inconsistent or missing values.','Data visualization|A chart makes patterns easier to compare.','Analyze a small sales table and explain one trend.'],
+  ['Software Developer','Technology','BTech / BSc Computer Science / BCA / skills route','Variables|A variable gives a name to a value in a program.','Functions|A function groups reusable steps under a name.','Testing|A test checks whether a program behaves as expected.','Build a small calculator and check its results.'],
+  ['AI Engineer','Technology','BTech / BSc Computer Science / postgraduate study optional','Training data|A model learns patterns from examples in its training data.','Features|Features are the input measurements a model uses.','Evaluation|Evaluation checks how well a model works on unseen examples.','Sketch a model that sorts books by genre and plan a fair evaluation.'],
+  ['Product Designer','Design','BDes / design diploma / portfolio route','User research|Research helps reveal what people need from a product.','Wireframes|A wireframe is a simple layout showing structure and hierarchy.','Prototyping|A prototype is a testable early version of an idea.','Sketch and test a library app checkout flow.'],
+  ['Graphic Designer','Design','BDes / visual arts / diploma or portfolio','Composition|Composition arranges visual elements to guide attention.','Typography|Typography uses type choices and spacing to make text clear.','Color contrast|Contrast helps elements stand apart and remain legible.','Create a readable event poster in two sizes.'],
+  ['Architect','Design','BArch / locally accredited professional route','Spatial planning|Spatial planning organizes rooms around activities and movement.','Scale|Scale expresses the relationship between drawing and real dimensions.','Design constraints|Constraints are limits such as site size, budget and accessibility.','Draw a concept plan for a small reading room.'],
+  ['Business Analyst','Business','BCom / BBA / economics / skills route','Requirements|Requirements describe what a stakeholder needs a solution to do.','Process mapping|A process map shows steps and decisions in a workflow.','Gap analysis|Gap analysis compares the current state with a desired state.','Map a shop order process and propose an improvement.'],
+  ['Accountant','Business','BCom / accounting qualification where required','Assets|Assets are resources controlled by a business.','Liabilities|Liabilities are obligations the business owes.','Accounting equation|Assets equal liabilities plus equity.','Prepare a simple balance sheet from fictional figures.'],
+  ['Marketing Specialist','Business','BBA / marketing degree / portfolio route','Audience research|Audience research identifies the people a message should reach.','Positioning|Positioning explains how an offer differs from alternatives.','Campaign metrics|Metrics such as conversions help evaluate a campaign goal.','Plan a campaign for a fictional stationery shop.'],
+  ['Economist','Business','BA / BSc Economics / postgraduate study often useful','Opportunity cost|Opportunity cost is the value of the next best alternative forgone.','Supply and demand|Supply and demand describe how sellers and buyers respond to prices.','Economic indicators|Indicators summarize aspects of an economy, such as inflation.','Compare two fictional uses of a town budget.'],
+  ['Doctor','Health','MBBS or local accredited medical degree and licensing','Human anatomy|Anatomy studies the structure of the body.','Physiology|Physiology studies how living systems function.','Evidence literacy|Evidence literacy helps readers evaluate the quality of health research.','Create a study diagram of major body systems using a textbook.'],
+  ['Nurse','Health','BSc Nursing / local accredited training and registration','Patient communication|Clear communication supports understanding and respectful care.','Health science|Health science connects biology with health and illness.','Care documentation|Documentation records relevant observations for a care team.','Draft a fictional handover using a provided classroom scenario.'],
+  ['Psychologist','Health','Psychology degree / postgraduate training and local requirements','Cognition|Cognition includes processes such as memory and attention.','Research methods|Research methods help psychologists ask and test questions.','Research ethics|Research ethics protects participants through informed participation and privacy.','Design an ethical fictional memory study.'],
+  ['Biologist','Science','BSc Biology / biotechnology / postgraduate study often useful','Cells|Cells are the basic units of living organisms.','Genetics|Genetics studies how traits are inherited.','Ecology|Ecology studies relationships between organisms and their environments.','Build a labeled model of a simple ecosystem.'],
+  ['Physicist','Science','BSc Physics / MSc / research degree for many roles','Motion|Motion describes changes in position over time.','Energy|Energy can be transferred or transformed between systems.','Measurement|Measurement includes units and uncertainty.','Model the motion of a rolling ball using sample measurements.'],
+  ['Environmental Scientist','Science','BSc Environmental Science / related degree','Ecosystems|An ecosystem includes organisms and their physical environment.','Sampling|Sampling gathers observations from part of a larger population.','Pollution indicators|Indicators such as particulate levels describe aspects of environmental quality.','Compare fictional air-quality readings across locations.'],
+  ['Civil Engineer','Engineering','BTech / BE Civil Engineering or accredited equivalent','Forces|A force is a push or pull that can change motion.','Structures|Structures carry loads through connected elements.','Materials|Material properties influence strength, durability and use.','Sketch a conceptual bridge and identify its loads.'],
+  ['Mechanical Engineer','Engineering','BTech / BE Mechanical Engineering or equivalent','Mechanisms|Mechanisms transfer motion through connected parts.','Thermodynamics|Thermodynamics studies energy and heat in systems.','Material selection|Material selection compares properties with design needs.','Draw a simple gear train and compare gear sizes.'],
+  ['Electrical Engineer','Engineering','BTech / BE Electrical Engineering or equivalent','Voltage|Voltage is electrical potential difference between two points.','Current|Current measures the rate of electric charge flow.','Resistance|Resistance describes opposition to electric current.','Interpret a low-voltage circuit diagram on paper.'],
+  ['Robotics Engineer','Engineering','Engineering / mechatronics / computer science degree or projects','Sensors|Sensors measure properties of a robot or its surroundings.','Actuators|Actuators turn control signals into physical movement.','Feedback|Feedback uses measurements to adjust a system toward a goal.','Draw a feedback loop for a simulated robot.'],
+  ['Teacher','Education','Subject degree / teacher training and local eligibility','Learning objectives|A learning objective states what a learner should be able to do.','Lesson planning|A lesson plan organizes activities around an objective.','Assessment|Assessment checks what learners understand and can do.','Plan a ten-minute lesson with a short understanding check.'],
+  ['Instructional Designer','Education','Education / design / learning technology or portfolio','Learner analysis|Learner analysis identifies audience needs and prior knowledge.','Storyboarding|A storyboard outlines the sequence of a learning experience.','Formative assessment|Formative assessment gives feedback during learning.','Storyboard a short lesson for a beginner.'],
+  ['Journalist','Creative','Journalism / any degree with reporting portfolio','News judgment|News judgment weighs relevance and public interest.','Interviewing|Interviewing gathers information through purposeful questions.','Verification|Verification checks claims against reliable evidence.','Write a short report from a fictional set of interview notes.'],
+  ['Video Editor','Creative','Film / media diploma or showreel route','Continuity|Continuity helps shots connect coherently across a scene.','Pacing|Pacing controls how quickly a story unfolds.','Audio balance|Audio balance keeps important dialogue and sounds understandable.','Edit a short storyboard into a three-scene sequence.'],
+  ['Animator','Creative','Animation / design diploma or showreel route','Keyframes|Keyframes mark important positions or changes in an animation.','Timing|Timing controls how long a movement takes.','Spacing|Spacing describes how positions change between frames.','Storyboard a bouncing ball with three key poses.'],
+  ['Lawyer','Public service','LLB or local qualifying law degree and licensing','Legal reasoning|Legal reasoning connects relevant facts with applicable rules.','Case analysis|Case analysis identifies issues, reasoning and decisions in a case.','Legal research|Legal research checks authoritative sources and jurisdiction.','Summarize an illustrative fictional case using issue and reasoning.'],
+  ['Public Policy Analyst','Public service','Public policy / economics / political science or related degree','Policy problems|A policy problem defines a public issue and who it affects.','Stakeholder analysis|Stakeholder analysis identifies groups affected by a policy.','Policy evaluation|Evaluation compares outcomes with a policy goal.','Compare two fictional public transport proposals.'],
+  ['Urban Planner','Public service','Planning / geography / architecture degree or postgraduate study','Land use|Land use describes how areas are used for housing, work or recreation.','Transport planning|Transport planning considers how people move through an area.','Spatial data|Spatial data links information to locations.','Sketch a walkable neighborhood using a fictional map.'],
+  ['Electrician','Trades','ITI / apprenticeship or locally recognized trade training','Circuit symbols|Circuit symbols represent electrical components in diagrams.','Measurement units|Voltage, current and resistance use different measurement units.','Technical drawings|Technical drawings communicate component locations and connections.','Read a classroom circuit diagram without working on live equipment.'],
+  ['Automotive Technician','Trades','ITI / diploma / apprenticeship','Engine systems|An engine system converts stored energy into motion.','Mechanical drawings|Mechanical drawings show parts and their relationships.','Service records|Service records track observations and completed work.','Label major components in a training diagram.'],
+  ['Chef','Trades','Culinary training / apprenticeship / experience','Mise en place|Mise en place means preparing and organizing ingredients before cooking.','Heat transfer|Heat moves through conduction, convection or radiation.','Recipe scaling|Recipe scaling adjusts ingredient quantities for a different yield.','Scale a written recipe from two servings to six.'],
+  ['Supply Chain Analyst','Business','BBA / logistics / industrial engineering or skills route','Inventory|Inventory is the stock available to meet demand.','Lead time|Lead time is the elapsed time between an order and its delivery.','Demand forecasting|Forecasting estimates future demand from available evidence.','Plan stock for a fictional shop using weekly demand.'],
+  ['Biotechnologist','Science','BSc / BTech Biotechnology / postgraduate study often useful','Cell biology|Cell biology examines the structure and function of cells.','Biomolecules|Biomolecules include proteins, carbohydrates and nucleic acids.','Scientific controls|Controls help distinguish a tested effect from other explanations.','Draw a concept map of major biomolecule groups.'],
+  ['Writer','Creative','Any degree / writing portfolio or editorial training','Audience|An audience is the group a piece of writing aims to reach.','Structure|Structure organizes ideas into a clear sequence.','Revision|Revision improves content, clarity and flow after a first draft.','Write and revise a short explainer for a beginner.'],
+  ['Agronomist','Science','BSc Agriculture / agronomy or related study','Soil properties|Soil properties include texture, water retention and nutrient availability.','Crop cycles|Crop cycles describe stages from planting to harvest.','Field observations|Field observations record conditions and changes in a growing area.','Compare fictional soil observations for two fields.'],
+  ['Sports Coach','Education','Sports science / coaching certification or experience','Skill progression|Skill progression breaks a complex movement into learnable steps.','Session planning|A session plan balances objectives, practice and recovery.','Performance feedback|Feedback identifies observable actions a learner can improve.','Plan a beginner practice session with rest breaks.']
+];
+const careers = rows.map(([title, category, route, ...rest], index) => ({
+  id: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'), title, category, route,
+  topics: rest.slice(0,3).map(value => { const [name, explanation] = value.split('|'); return {name, explanation}; }),
+  project: rest[3], index
+}));
+const categories = [...new Set(careers.map(c => c.category))];
+const findCareer = id => careers.find(c => c.id === id);
+
+Object.assign(exports,{careers,categories,findCareer});
+},
+"lib/learning.mjs":(exports,load)=>{
+const { localizedNote, romanize } = load("lib/languages.mjs");
+const aptitude = [
+  {skill:'Numerical reasoning',q:'A library has 24 books on one shelf. One quarter are borrowed. How many remain?',a:['6','18','20','22'],correct:1,why:'One quarter of 24 is 6. Subtract 6 from 24 to get 18.'},
+  {skill:'Pattern recognition',q:'What comes next in the sequence 3, 6, 12, 24, …?',a:['30','36','48','42'],correct:2,why:'Each number is twice the previous number.'},
+  {skill:'Verbal reasoning',q:'Which word best completes the analogy: chapter is to book as scene is to …?',a:['Actor','Film','Camera','Ticket'],correct:1,why:'A chapter is part of a book, and a scene is part of a film.'},
+  {skill:'Logical reasoning',q:'All mapmakers use symbols. Mira is a mapmaker. What must be true?',a:['Mira uses symbols','Everyone using symbols is Mira','Mira writes novels','No conclusion is possible'],correct:0,why:'The rule applies to every mapmaker, including Mira.'},
+  {skill:'Numerical reasoning',q:'A class reads 15 pages on Monday and 21 on Tuesday. What is the average per day?',a:['16','17','18','36'],correct:2,why:'Add 15 and 21, then divide 36 by 2.'},
+  {skill:'Pattern recognition',q:'Which shape completes the repeating pattern circle, square, triangle, circle, square, …?',a:['Circle','Square','Triangle','Rectangle'],correct:2,why:'The three-shape sequence repeats.'},
+  {skill:'Verbal reasoning',q:'Which sentence gives the clearest evidence for “the room was quiet”?',a:['The room was large.','No voices or footsteps could be heard.','The walls were blue.','The door was open.'],correct:1,why:'The absence of audible voices or footsteps directly supports the claim.'},
+  {skill:'Logical reasoning',q:'A red box is heavier than a blue box. The blue box is heavier than a green box. Which is lightest?',a:['Red','Blue','Green','Cannot tell'],correct:2,why:'The green box is lighter than blue, which is lighter than red.'}
+];
+
+function lessonFor(career, stage) {
+  const topic = career.topics[stage];
+  const others = career.topics.filter((_,i) => i !== stage);
+  // Keep answers stable so the client can submit the selected index.
+  const correct = (career.index + stage) % 3;
+  const options = others.map(t => t.explanation);
+  options.splice(correct, 0, topic.explanation);
+  return {
+    title:topic.name, explanation:topic.explanation,
+    task: stage === 0 ? `Explain ${topic.name} in your own words and give a simple example.` :
+      stage === 1 ? `Describe how ${topic.name} connects to ${career.topics[0].name} in a simple example.` : career.project,
+    question:`Which statement best describes ${topic.name}?`, options, correct
+  };
+}
+
+function feedbackFor(career, stage, response, language='en') {
+  const topic = career.topics[stage];
+  if(language==='hinglish') return `Apne example ko ${topic.name} ki definition se milao. Batao ki example ka kaunsa hissa idea ko dikhata hai aur jo unclear ho use revise karo.`;
+  if(language!=='en') {
+    const hi=`अपने उदाहरण को ${topic.name} की परिभाषा से मिलाएँ। बताएं कि उदाहरण का कौन सा हिस्सा इस विचार को दिखाता है और अस्पष्ट भाग सुधारें।`;
+    return language==='hi'?hi:romanize(hi);
+  }
+  const words = topic.name.toLowerCase().split(/\W+/).filter(w => w.length > 3);
+  const mentions = words.some(w => response.toLowerCase().includes(w));
+  return mentions
+    ? `Your response mentions ${topic.name}. Check that your example clearly demonstrates this idea. Compare it with the lesson definition and revise any unclear steps.`
+    : `You have written a response. To strengthen it, connect your example explicitly to ${topic.name}. Review the definition and explain which part of your example fits it.`;
+}
+
+function localTutor(career, question, stage = 0, language='en') {
+  const q = question.toLowerCase();
+  const matched = career.topics.find(t => q.includes(t.name.toLowerCase())) ??
+    career.topics.find(t => t.name.toLowerCase().split(/\W+/).some(w => w.length > 3 && q.includes(w))) ??
+    career.topics[stage];
+  if(language==='hinglish') {
+    if(/degree|college|course|qualification|eligib|neet|entrance|padhai/.test(q))
+      return `${career.title} ka ek common route ${career.route} hai. Country aur institution ke rules alag ho sakte hain. Official admission ya professional body se check karo.`;
+    if(/start|begin|roadmap|shuru|first|pehle/.test(q))
+      return `Pehle ${career.topics[0].name} padho, phir ${career.topics[1].name} aur ${career.topics[2].name}. Har lesson ke baad check aur practice karo. `+localizedNote(career,0,'hinglish');
+    if(/weak|kami|kamzor|good at/.test(q))
+      return `Bina notes ke ${matched.name} ka example samjhao. Jahan dikkat aaye, lesson dobara padho aur example improve karo. Chhota check aapki poori potential nahi batata.`;
+    return localizedNote(career,career.topics.indexOf(matched),'hinglish')+' Apna example banao aur lesson se compare karo. Yeh local lesson-library ka jawab hai.';
+  }
+  if (language!=='en') {
+    let hi;
+    if (/degree|college|course|qualification|eligib|neet|entrance|डिग्री|कॉलेज|पढ़ाई/.test(q))
+      hi=`\u0938\u093e\u092e\u093e\u0928\u094d\u092f \u0930\u093e\u0938\u094d\u0924\u093e ${career.route} \u0939\u0948\u0964 \u0926\u0947\u0936 \u0914\u0930 \u0938\u0902\u0938\u094d\u0925\u093e \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930 \u0928\u093f\u092f\u092e \u092c\u0926\u0932\u0924\u0947 \u0939\u0948\u0902\u0964 \u0905\u0927\u093f\u0915\u0943\u0924 \u092a\u094d\u0930\u0935\u0947\u0936 \u0938\u094d\u0930\u094b\u0924 \u0938\u0947 \u091c\u093e\u0902\u091a\u0947\u0902\u0964`;
+    else if (/start|begin|roadmap|shuru|first|pehle|शुरू|पहले/.test(q))
+      hi=`पहले ${career.topics[0].name} से शुरू करें, फिर ${career.topics[1].name} और ${career.topics[2].name} पढ़ें। हर पाठ के बाद अभ्यास करें। \n`+localizedNote(career,0,'hi');
+    else if (/weak|kami|kamzor|good at|कम|ताकत/.test(q))
+      hi=`बिना नोट्स के ${career.topics[stage].name} का उदाहरण समझाएँ। कठिनाई हो तो पाठ दोबारा पढ़कर अपना उदाहरण सुधारें। छोटा अभ्यास आपकी पूरी क्षमता नहीं बताता।`;
+    else hi=localizedNote(career,stage,'hi')+' इस विचार का अपना उदाहरण बनाएँ और पाठ से मिलाएँ। यह लाइब्रेरी आधारित जवाब है।';
+    return language==='hi'?hi:romanize(hi);
+  }
+  if (/degree|college|course|qualification|eligib|neet|entrance/.test(q)) {
+    return `A common route for ${career.title} is ${career.route}. Requirements vary by country and institution. Check the official admissions or professional body before choosing a course.`;
+  }
+  if (/good at|weak|bad at|weakness|kami|kamzor/.test(q)) {
+    return `One way to find a gap is to try the ${matched.name} lesson without notes. If you cannot explain it or make an example, review the theory and try the practice again. A short check cannot define your potential.`;
+  }
+  if (/start|begin|roadmap|shuru|first|pehle/.test(q)) {
+    return `Start with ${career.topics[0].name}, then study ${career.topics[1].name} and ${career.topics[2].name}. After each lesson, answer the check and try its practice task. Your final project is to ${career.project.charAt(0).toLowerCase() + career.project.slice(1)}`;
+  }
+  return `${matched.name} — ${matched.explanation} Try explaining it in your own words, then use it in this project: ${career.project} This offline guide uses the lesson library; it may not answer every question.`;
+}
+
+Object.assign(exports,{aptitude,lessonFor,feedbackFor,localTutor});
+},
+"lib/languages.mjs":(exports,load)=>{
+const { careers } = load("lib/careers.mjs");
+const { hinglishRows } = load("lib/hinglish.mjs");
+// Hindi lesson notes, ordered to match the public catalog.
+const notes = [
+ ['स्प्रेडशीट में मान पंक्तियों और स्तंभों में रखकर गणना की जाती है।','डेटा साफ करने में गलत या गायब मान पहचानकर सुधारते हैं।','चार्ट से पैटर्न की तुलना करना आसान होता है।'],
+ ['वेरिएबल किसी मान को दिया गया नाम है।','फंक्शन दोबारा उपयोग होने वाले निर्देशों का समूह है।','टेस्ट जाँचता है कि प्रोग्राम अपेक्षा के अनुसार चलता है।'],
+ ['मॉडल उदाहरणों से पैटर्न सीखता है।','फीचर वे माप हैं जिन्हें मॉडल इनपुट के रूप में लेता है।','मूल्यांकन में नए उदाहरणों पर मॉडल का प्रदर्शन जाँचा जाता है।'],
+ ['रिसर्च से लोगों की जरूरतें समझी जाती हैं।','वायरफ्रेम किसी लेआउट की सरल रूपरेखा है।','प्रोटोटाइप किसी विचार का जाँचने योग्य शुरुआती रूप है।'],
+ ['कंपोजिशन में दृश्य तत्व इस तरह सजाते हैं कि ध्यान सही जगह जाए।','टाइपोग्राफी अक्षरों और उनके बीच की दूरी से पाठ स्पष्ट करती है।','कंट्रास्ट से तत्व अलग दिखते हैं और पढ़ना आसान होता है।'],
+ ['स्थान की योजना गतिविधियों और आवाजाही के अनुसार कमरे व्यवस्थित करती है।','स्केल नक्शे और वास्तविक माप का अनुपात है।','बजट, जगह और पहुँच जैसी सीमाएँ डिजाइन को प्रभावित करती हैं।'],
+ ['रिक्वायरमेंट बताता है कि किसी व्यक्ति को समाधान से क्या चाहिए।','प्रोसेस मैप काम के चरण और निर्णय दिखाता है।','गैप एनालिसिस मौजूदा और इच्छित स्थिति की तुलना करता है।'],
+ ['संपत्ति वे संसाधन हैं जिन पर व्यवसाय का नियंत्रण है।','देनदारियाँ वे दायित्व हैं जिन्हें व्यवसाय को चुकाना है।','संपत्ति बराबर देनदारियाँ और इक्विटी का योग है।'],
+ ['ऑडियंस रिसर्च से पता चलता है कि संदेश किन लोगों तक पहुँचना चाहिए।','पोजिशनिंग बताती है कि उत्पाद विकल्पों से कैसे अलग है।','कैंपेन मेट्रिक्स लक्ष्य के अनुसार नतीजे मापती हैं।'],
+ ['अवसर लागत छोड़े गए अगले सबसे अच्छे विकल्प का मूल्य है।','माँग और आपूर्ति बताती हैं कि खरीदार और विक्रेता कीमत पर कैसे प्रतिक्रिया देते हैं।','आर्थिक संकेतक महँगाई जैसी स्थितियों का सार बताते हैं।'],
+ ['शरीर रचना विज्ञान शरीर की संरचना का अध्ययन है।','शरीर क्रिया विज्ञान समझाता है कि जीवित तंत्र कैसे काम करते हैं।','साक्ष्य को समझना शोध की गुणवत्ता परखने में मदद करता है।'],
+ ['स्पष्ट संवाद सम्मानपूर्ण देखभाल और समझ में मदद करता है।','स्वास्थ्य विज्ञान जीव विज्ञान को स्वास्थ्य से जोड़ता है।','दस्तावेज में देखभाल दल के लिए जरूरी अवलोकन दर्ज होते हैं।'],
+ ['संज्ञान में स्मृति और ध्यान जैसी प्रक्रियाएँ शामिल हैं।','शोध विधियाँ प्रश्न पूछने और उन्हें परखने में मदद करती हैं।','शोध नैतिकता प्रतिभागियों की सहमति और निजता का ध्यान रखती है।'],
+ ['कोशिका जीवित जीवों की मूल इकाई है।','आनुवंशिकी बताती है कि गुण कैसे विरासत में मिलते हैं।','पारिस्थितिकी जीवों और पर्यावरण के संबंधों का अध्ययन है।'],
+ ['गति समय के साथ स्थान में बदलाव है।','ऊर्जा का स्थानांतरण या रूपांतरण हो सकता है।','माप में इकाइयाँ और अनिश्चितता शामिल होती हैं।'],
+ ['पारिस्थितिक तंत्र में जीव और उनका भौतिक पर्यावरण शामिल हैं।','सैंपलिंग बड़े समूह के कुछ हिस्से से अवलोकन जुटाती है।','प्रदूषण संकेतक पर्यावरण की गुणवत्ता के पहलू बताते हैं।'],
+ ['बल धक्का या खिंचाव है जो गति बदल सकता है।','संरचनाएँ जुड़े हुए हिस्सों से भार संभालती हैं।','सामग्री के गुण उसकी मजबूती और उपयोग को प्रभावित करते हैं।'],
+ ['मेकनिज्म जुड़े हिस्सों से गति पहुँचाता है।','ऊष्मागतिकी प्रणालियों में ऊर्जा और गर्मी का अध्ययन है।','सामग्री का चुनाव उसके गुणों और डिजाइन की जरूरत से होता है।'],
+ ['वोल्टेज दो बिंदुओं के बीच विद्युत विभव का अंतर है।','करंट विद्युत आवेश के बहने की दर है।','प्रतिरोध विद्युत धारा के प्रवाह का विरोध बताता है।'],
+ ['सेंसर आसपास की स्थितियों को मापते हैं।','एक्चुएटर नियंत्रण संकेतों को भौतिक गति में बदलते हैं।','फीडबैक माप के आधार पर प्रणाली को लक्ष्य की ओर समायोजित करता है।'],
+ ['सीखने का उद्देश्य बताता है कि विद्यार्थी क्या कर सकेगा।','पाठ योजना उद्देश्य के अनुसार गतिविधियाँ व्यवस्थित करती है।','आकलन से पता चलता है कि विद्यार्थी क्या समझता और कर सकता है।'],
+ ['शिक्षार्थी का विश्लेषण उसकी जरूरतें और पहले का ज्ञान पहचानता है।','स्टोरीबोर्ड सीखने के अनुभव का क्रम बताता है।','अभ्यास के दौरान आकलन से सीखने में सुधार के संकेत मिलते हैं।'],
+ ['समाचार चयन में प्रासंगिकता और जनहित पर ध्यान दिया जाता है।','साक्षात्कार उद्देश्यपूर्ण सवालों से जानकारी जुटाता है।','सत्यापन दावों को भरोसेमंद साक्ष्य से जाँचता है।'],
+ ['कंटिन्यूटी से अलग शॉट एक साथ सहज लगते हैं।','पेसिंग कहानी के आगे बढ़ने की गति नियंत्रित करती है।','ऑडियो संतुलन जरूरी संवाद और आवाजों को स्पष्ट रखता है।'],
+ ['कीफ्रेम एनिमेशन में महत्वपूर्ण स्थिति या बदलाव दिखाते हैं।','टाइमिंग तय करती है कि गति में कितना समय लगता है।','स्पेसिंग बताती है कि फ्रेमों के बीच स्थिति कितनी बदलती है।'],
+ ['कानूनी तर्क संबंधित तथ्यों को लागू नियमों से जोड़ता है।','केस विश्लेषण मुद्दे, तर्क और निर्णय पहचानता है।','कानूनी शोध प्रामाणिक स्रोत और क्षेत्राधिकार जाँचता है।'],
+ ['नीतिगत समस्या सार्वजनिक मुद्दे और उससे प्रभावित लोगों को पहचानती है।','हितधारक विश्लेषण नीति से प्रभावित समूह पहचानता है।','नीति मूल्यांकन नतीजों की तुलना लक्ष्य से करता है।'],
+ ['भूमि उपयोग बताता है कि जगह आवास, काम या मनोरंजन के लिए कैसे उपयोग होती है।','परिवहन योजना लोगों की आवाजाही पर ध्यान देती है।','स्थानिक डेटा जानकारी को जगहों से जोड़ता है।'],
+ ['सर्किट के चिह्न आरेख में घटकों को दिखाते हैं।','वोल्टेज, करंट और प्रतिरोध की अलग मापन इकाइयाँ हैं।','तकनीकी चित्र घटकों के स्थान और संबंध बताते हैं।'],
+ ['इंजन प्रणाली संग्रहित ऊर्जा को गति में बदलती है।','यांत्रिक चित्र हिस्से और उनके संबंध दिखाते हैं।','सेवा रिकॉर्ड अवलोकन और किए गए काम दर्ज करते हैं।'],
+ ['मिज़ ऑन प्लास का अर्थ सामग्री पहले तैयार और व्यवस्थित करना है।','गर्मी चालन, संवहन या विकिरण से स्थानांतरित होती है।','रेसिपी स्केलिंग में लोगों की संख्या के अनुसार मात्रा बदलते हैं।'],
+ ['इन्वेंटरी माँग पूरी करने के लिए उपलब्ध स्टॉक है।','लीड टाइम ऑर्डर से डिलीवरी तक का समय है।','पूर्वानुमान उपलब्ध जानकारी से भविष्य की माँग का अनुमान लगाता है।'],
+ ['कोशिका विज्ञान कोशिकाओं की संरचना और काम का अध्ययन है।','जैव अणुओं में प्रोटीन, कार्बोहाइड्रेट और न्यूक्लिक एसिड शामिल हैं।','नियंत्रण से परीक्षण के प्रभाव को दूसरे कारणों से अलग समझते हैं।'],
+ ['ऑडियंस उन लोगों का समूह है जिनके लिए लेख लिखा जाता है।','संरचना विचारों को स्पष्ट क्रम में रखती है।','संशोधन पहले मसौदे की सामग्री और स्पष्टता सुधारता है।'],
+ ['मिट्टी के गुणों में बनावट, जल धारण और पोषक उपलब्धता शामिल हैं।','फसल चक्र बुवाई से कटाई तक के चरण बताता है।','मैदानी अवलोकन उगाने वाले क्षेत्र की स्थितियाँ दर्ज करते हैं।'],
+ ['कौशल प्रगति जटिल गति को छोटे सीखने योग्य चरणों में बाँटती है।','सत्र योजना लक्ष्य, अभ्यास और आराम का संतुलन रखती है।','फीडबैक सुधारने योग्य दिखाई देने वाली क्रियाएँ बताता है।']
+];
+const vowels = {'अ':'a','आ':'aa','इ':'i','ई':'ee','उ':'u','ऊ':'oo','ए':'e','ऐ':'ai','ओ':'o','औ':'au','ऋ':'ri'};
+const marks = {'ा':'aa','ि':'i','ी':'ee','ु':'u','ू':'oo','े':'e','ै':'ai','ो':'o','ौ':'au','ृ':'ri','्':'','ं':'n','ँ':'n','ः':'h'};
+const consonants = {'क':'k','ख':'kh','ग':'g','घ':'gh','च':'ch','छ':'chh','ज':'j','झ':'jh','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ज़':'z','क़':'q','फ़':'f'};
+function romanize(text) {
+  return text.split(/(\s+|[।.,?!])/).map(word => {
+    let out = '';
+    const chars = [...word];
+    for (let i=0;i<chars.length;i++) {
+      const c=chars[i], next=chars[i+1];
+      if (consonants[c]) {
+        out += consonants[c];
+        if (next && Object.hasOwn(marks,next)) { out += marks[next]; i++; }
+        else if (next && (consonants[next] || vowels[next])) {
+          if (!(consonants[next] && i+2 < chars.length && (marks[chars[i+2]] && chars[i+2] !== '्'))) out += 'a';
+        }
+      } else out += vowels[c] ?? marks[c] ?? (c === '।' ? '.' : c);
+    }
+    return out;
+  }).join('');
+}
+function localizedNote(career, stage, language) {
+  if(language==='hi' && career.topics[stage].explanationHi) return career.topics[stage].explanationHi;
+  if(language==='hinglish' && career.topics[stage].explanationHinglish) return career.topics[stage].explanationHinglish;
+  if(language==='hinglish' && hinglishRows[career.index]) return hinglishRows[career.index][stage];
+  if (language === 'en' || !notes[career.index]) return career.topics[stage].explanation;
+  const hindi = notes[career.index][stage];
+  return language === 'hi' ? hindi : romanize(hindi);
+}
+function localizedCareerNotes(language) {
+  return Object.fromEntries(careers.map(c => [c.id, c.topics.map((_,i) => localizedNote(c,i,language))]));
+}
+const projectsHi = [
+ 'बिक्री की छोटी तालिका का विश्लेषण करें और एक रुझान समझाएँ।','छोटा कैलकुलेटर बनाएँ और उसके परिणाम जाँचें।',
+ 'किताबों को श्रेणी में बाँटने वाले मॉडल की रूपरेखा और निष्पक्ष जाँच बनाएँ।','लाइब्रेरी ऐप के लिए किताब लेने की प्रक्रिया का स्केच बनाएँ।',
+ 'दो आकारों में पढ़ने योग्य पोस्टर बनाएँ।','छोटे वाचन कक्ष की अवधारणा योजना बनाएँ।',
+ 'दुकान के ऑर्डर की प्रक्रिया दिखाकर सुधार सुझाएँ।','काल्पनिक आँकड़ों से सरल बैलेंस शीट बनाएँ।',
+ 'काल्पनिक स्टेशनरी दुकान के लिए अभियान बनाएँ।','नगर बजट के दो काल्पनिक उपयोगों की तुलना करें।',
+ 'पाठ्यपुस्तक से मुख्य शारीरिक तंत्रों का अध्ययन चित्र बनाएँ।','कक्षा के काल्पनिक उदाहरण से देखभाल का हस्तांतरण लिखें।',
+ 'स्मृति पर एक नैतिक काल्पनिक अध्ययन की योजना बनाएँ।','सरल पारिस्थितिक तंत्र का नामांकित मॉडल बनाएँ।',
+ 'नमूना मापों से लुढ़कती गेंद की गति दिखाएँ।','दो स्थानों के काल्पनिक वायु गुणवत्ता आँकड़े तुलना करें।',
+ 'पुल का अवधारणा चित्र बनाकर उस पर लगने वाले भार पहचानें।','गियर का चित्र बनाकर उनके आकार तुलना करें।',
+ 'कम वोल्टेज के सर्किट का चित्र कागज पर समझाएँ।','सिमुलेटेड रोबोट का फीडबैक चक्र बनाएँ।',
+ 'एक छोटे आकलन के साथ दस मिनट का पाठ बनाएँ।','शुरुआती विद्यार्थी के लिए छोटे पाठ का स्टोरीबोर्ड बनाएँ।',
+ 'काल्पनिक साक्षात्कार नोट्स से छोटी रिपोर्ट लिखें।','तीन दृश्यों का संपादन क्रम बनाएँ।',
+ 'उछलती गेंद की तीन मुख्य स्थितियों का चित्र बनाएँ।','काल्पनिक केस के मुद्दे और तर्क का सार लिखें।',
+ 'दो काल्पनिक परिवहन प्रस्तावों की तुलना करें।','काल्पनिक नक्शे पर पैदल चलने योग्य मोहल्ला बनाएँ।',
+ 'कक्षा के सर्किट का चित्र पढ़ें। चालू उपकरण पर काम न करें।','प्रशिक्षण चित्र में मुख्य हिस्सों के नाम लिखें।',
+ 'दो लोगों की लिखित रेसिपी को छह लोगों के लिए बदलें।','साप्ताहिक माँग से काल्पनिक दुकान का स्टॉक तय करें।',
+ 'जैव अणुओं के मुख्य समूहों का नक्शा बनाएँ।','शुरुआती पाठक के लिए छोटी व्याख्या लिखकर सुधारें।',
+ 'दो खेतों की काल्पनिक मिट्टी के अवलोकन तुलना करें।','आराम के अंतराल सहित शुरुआती खेल अभ्यास की योजना बनाएँ।'
+];
+const chooseLanguage = (hi,lang) => lang==='hi' ? hi : romanize(hi);
+function localizedTask(career, stage, language, english) {
+  if (language==='en') return english;
+  if(stage===2 && language==='hi' && career.projectHi) return career.projectHi;
+  if(stage===2 && language==='hinglish' && career.projectHinglish) return career.projectHinglish;
+  if(language==='hinglish') {
+    if(stage===2 && hinglishRows[career.index])return hinglishRows[career.index][6];
+    const name=career.topics[stage].name;
+    return stage===0 ? `${name} ko apne words mein samjhao aur ek simple example do.` :
+      `${name} ko ${career.topics[0].name} se jodkar ek example samjhao.`;
+  }
+  if (stage===2 && projectsHi[career.index]) return chooseLanguage(projectsHi[career.index],language);
+  const name=career.topics[stage].name;
+  const hi=stage===0 ? `${name} को अपने शब्दों में समझाएँ और एक सरल उदाहरण दें।` :
+    stage===1 ? `${name} और ${career.topics[0].name} का संबंध एक उदाहरण से समझाएँ।` :
+    `${name} का एक सुरक्षित शुरुआती उदाहरण बनाएँ और समझाएँ।`;
+  return chooseLanguage(hi,language);
+}
+const aptitudeHi = [
+ ['एक अलमारी में 24 किताबें हैं। एक चौथाई उधार ली गईं। कितनी बचीं?',['6','18','20','22'],'24 का चौथाई 6 है। 24 में से 6 घटाने पर 18 बचती हैं।'],
+ ['क्रम में आगे क्या आएगा 3, 6, 12, 24, …?',['30','36','48','42'],'हर अगली संख्या पिछली संख्या की दोगुनी है।'],
+ ['अध्याय का संबंध किताब से है, तो दृश्य का संबंध किससे है?',['अभिनेता','फिल्म','कैमरा','टिकट'],'अध्याय किताब का और दृश्य फिल्म का हिस्सा है।'],
+ ['सभी नक्शा बनाने वाले चिह्न इस्तेमाल करते हैं। मीरा नक्शा बनाती है। क्या निश्चित है?',['मीरा चिह्न इस्तेमाल करती है','हर चिह्न इस्तेमाल करने वाला मीरा है','मीरा उपन्यास लिखती है','कुछ तय नहीं'],'नियम हर नक्शा बनाने वाले पर लागू होता है।'],
+ ['एक कक्षा ने सोमवार को 15 और मंगलवार को 21 पन्ने पढ़े। प्रतिदिन औसत कितने पन्ने?',['16','17','18','36'],'15 और 21 जोड़कर 36 को 2 से भाग दें।'],
+ ['वृत्त, वर्ग, त्रिकोण, वृत्त, वर्ग के बाद कौन सी आकृति आएगी?',['वृत्त','वर्ग','त्रिकोण','आयत'],'तीन आकृतियों का क्रम दोहराया जाता है।'],
+ ['कौन सा वाक्य साबित करता है कि कमरा शांत था?',['कमरा बड़ा था।','कोई आवाज या कदम नहीं सुनाई दिए।','दीवारें नीली थीं।','दरवाजा खुला था।'],'आवाज न सुनाई देना शांति का सीधा संकेत है।'],
+ ['लाल डिब्बा नीले से भारी है। नीला हरे से भारी है। सबसे हल्का कौन है?',['लाल','नीला','हरा','तय नहीं'],'हरा नीले से हल्का है और नीला लाल से हल्का है।']
+];
+function aptitudeText(index, language, original) {
+  if (language==='en') return original;
+  if(language==='hinglish') {
+    const rows=[
+      ['Ek shelf par 24 books hain. Ek chauthai borrow ho gayi. Kitni bachi?',['6','18','20','22'],'24 ka ek chauthai 6 hai. 24 mein se 6 ghatao to 18 bachi.'],
+      ['Agla number kya hoga 3, 6, 12, 24, …?',['30','36','48','42'],'Har number pichhle number ka double hai.'],
+      ['Chapter ka relation book se hai, to scene ka relation kis se hai?',['Actor','Film','Camera','Ticket'],'Chapter book ka aur scene film ka part hai.'],
+      ['Sab mapmakers symbols use karte hain. Mira mapmaker hai. Kya pakka hai?',['Mira symbols use karti hai','Har symbol use karne wala Mira hai','Mira novels likhti hai','Kuch nahi keh sakte'],'Rule har mapmaker par lagta hai.'],
+      ['Class ne Monday ko 15 aur Tuesday ko 21 pages padhe. Daily average kya hai?',['16','17','18','36'],'15 aur 21 jodkar 36 ko 2 se divide karo.'],
+      ['Circle, square, triangle, circle, square ke baad kya aayega?',['Circle','Square','Triangle','Rectangle'],'Teen shapes ka sequence repeat hota hai.'],
+      ['Kaunsa sentence batata hai ki room quiet tha?',['Room bada tha.','Koi awaaz ya footsteps nahi sunai diye.','Deewarein blue thi.','Door khula tha.'],'Awaaz na sunai dena quiet hone ka seedha evidence hai.'],
+      ['Red box blue se heavy hai. Blue green se heavy hai. Sabse light kaunsa hai?',['Red','Blue','Green','Pata nahi'],'Green blue se light hai aur blue red se light hai.']
+    ];
+    const [q,a,why]=rows[index];return {...original,q,a,why};
+  }
+  const [q,a,why]=aptitudeHi[index];
+  const translate=s=>language==='hi' ? s : romanize(s);
+  return {...original,q:translate(q),a:a.map(translate),why:translate(why)};
+}
+function studyGuidance(level,age,language) {
+  const en={
+    beginner:'Explain the idea with one simple example. Use the lesson notes as a starting point.',
+    intermediate:'Connect the idea to another topic and explain the connection with an example.',
+    advanced:'Give an example, state one assumption and describe a limitation.'
+  };
+  const hi={
+    beginner:'एक सरल उदाहरण से विचार समझाएँ। शुरुआत के लिए पाठ के नोट्स देखें।',
+    intermediate:'विचार को दूसरे विषय से जोड़ें और उदाहरण से संबंध समझाएँ।',
+    advanced:'उदाहरण दें, एक मान्यता लिखें और एक सीमा बताएँ।'
+  };
+  const extra=age==='13-15' ? {
+    en:'Take one small step at a time. A teacher or trusted adult can help you explore study options.',
+    hi:'एक बार में एक छोटा कदम लें। शिक्षक या विश्वसनीय बड़े से पढ़ाई के विकल्प समझें।'
+  } : null;
+  if(language==='en') return en[level]+(extra?' '+extra.en:'');
+  if(language==='hinglish') {
+    const roman={beginner:'Ek simple example se idea samjhao. Lesson notes se shuru karo.',intermediate:'Idea ko doosre topic se jodo aur example se connection samjhao.',advanced:'Example do, ek assumption likho aur ek limitation batao.'};
+    return roman[level]+(extra?' Ek chhote step se shuru karo. Teacher ya trusted adult se study options par baat kar sakte ho.':'');
+  }
+  const text=hi[level]+(extra?' '+extra.hi:'');
+  return language==='hi'?text:romanize(text);
+}
+
+Object.assign(exports,{romanize,localizedNote,localizedCareerNotes,localizedTask,aptitudeText,studyGuidance});
+},
+"lib/hinglish.mjs":(exports,load)=>{
+// Plain Roman Hindi notes written for learners.
+const hinglishRows = [
+ ['Spreadsheet mein values rows aur columns mein rakhkar calculation karte hain.','Data cleaning mein galat ya missing values ko pehchaan kar theek karte hain.','Chart se data ke patterns compare karna aasaan hota hai.','Monday ki 12 aur Tuesday ki 18 sales ko do rows mein rakho.','Compare karne se pehle khaali cell ko missing data mark karo.','12 aur 18 ke bar chart mein Tuesday ka bar uncha hoga.','Sales ki chhoti table analyze karke ek trend samjhao.'],
+ ['Variable kisi value ko diya gaya naam hai.','Function reusable instructions ka group hota hai.','Test check karta hai ki program expected result deta hai ya nahi.','score naam ke variable mein 7 rakho.','double function input ko 2 se multiply kar sakta hai.','Calculator mein check karo ki 2 + 3 ka result 5 hai.','Ek chhota calculator banao aur uske results check karo.'],
+ ['Model training examples se patterns seekhta hai.','Features woh input measurements hain jo model use karta hai.','Evaluation mein naye examples par model ka result check karte hain.','Book sorter ko fiction aur nonfiction ke examples dikhao.','Page count aur word frequency features ho sakte hain.','Kuch books evaluation ke liye training se alag rakho.','Books ko genre mein baantne wale model aur uski fair evaluation ka plan banao.'],
+ ['User research se logon ki needs samajh aati hain.','Wireframe layout ka simple structure dikhata hai.','Prototype kisi idea ka early version hai jise try kar sakte hain.','Reader se poochho ki woh library se book kaise leta hai.','Search, book details aur checkout ke boxes banao.','Reader ko paper prototype try karne do.','Library app ka checkout flow sketch karke test karo.'],
+ ['Composition mein visual elements ko aise arrange karte hain ki attention sahi jagah jaaye.','Typography mein type aur spacing se text clear banate hain.','Contrast se elements alag dikhte hain aur text padhna aasaan hota hai.','Poster mein event title ko date se bada rakho.','Heading badi rakho aur lines ke beech space do.','Light background par dark text aam taur par clear dikhta hai.','Ek event poster do sizes mein banao.'],
+ ['Spatial planning mein rooms ko activities aur movement ke hisaab se arrange karte hain.','Scale drawing aur actual size ka ratio batata hai.','Budget, site size aur accessibility design ki limits tay karte hain.','Reading area ko busy entrance se door rakho.','1:100 scale par paper ka 1 cm actual mein 1 meter hai.','Chhote plan mein bhi accessible route clear rakho.','Ek chhote reading room ka concept plan banao.'],
+ ['Requirements batati hain ki stakeholder ko solution se kya chahiye.','Process map kaam ke steps aur decisions dikhata hai.','Gap analysis current aur desired situation compare karta hai.','Shop owner jaanna chahta hai ki order ship hua ya nahi.','Order receive hone se delivery tak ke steps draw karo.','Do din ke target ko teen din ke current average se compare karo.','Shop ka order process map karo aur ek improvement suggest karo.'],
+ ['Assets business ke control mein maujood resources hote hain.','Liabilities woh obligations hain jo business ko chukani hain.','Assets ka total liabilities aur equity ke total ke barabar hota hai.','Cash aur equipment business ke assets hain.','Supplier ka unpaid bill liability hai.','Assets 100 aur liabilities 40 hon to equity 60 hai.','Fictional numbers se simple balance sheet banao.'],
+ ['Audience research se pata chalta hai ki message kin logon ke liye hai.','Positioning batati hai ki offer alternatives se kaise alag hai.','Campaign metrics goal ke hisaab se results measure karti hain.','Students se poochho ki woh kaunsi stationery zyada kharidte hain.','Shop affordable reusable notebooks par focus kar sakti hai.','Campaign ke baad orders ko goal se compare karo.','Fictional stationery shop ke liye campaign plan karo.'],
+ ['Opportunity cost agle best option ka value hai jo aap chhodte ho.','Supply aur demand se samajhte hain ki buyers aur sellers prices par kaise react karte hain.','Economic indicators inflation jaisi cheezon ka summary dete hain.','Library ki jagah park chuno to library ka benefit chhoot jaata hai.','Supply fixed rahe aur demand badhe to price badh sakta hai.','Do periods ki inflation ko same measure se compare karo.','Town budget ke do fictional uses compare karo.'],
+ ['Anatomy body ki structure ka study hai.','Physiology batati hai ki living systems kaise kaam karte hain.','Evidence literacy se health research ki quality samajhne mein help milti hai.','Diagram mein heart aur lungs ki position dekho.','Textbook se samjho ki breathing mein air kaise move karti hai.','Ek well-designed study ek anecdote se stronger evidence de sakti hai.','Textbook se major body systems ka study diagram banao.'],
+ ['Clear communication se respectful care aur understanding mein help milti hai.','Health science biology ko health aur illness se jodti hai.','Care documentation relevant observations ko care team ke liye record karti hai.','Fictional care plan ko simple language mein samjhao.','Biology diagram mein breathing aur oxygen transport ko connect karo.','Fictional handover mein observation ka time likho.','Classroom scenario se fictional handover likho.'],
+ ['Cognition mein memory aur attention jaise processes aate hain.','Research methods se questions ko systematically test karte hain.','Research ethics participants ki consent aur privacy ka dhyaan rakhti hai.','Word list yaad karne mein memory aur attention dono lagte hain.','Do fictional groups ko same word list dekar recall compare karo.','Study samjha kar participation ka decision logon par chhodo.','Memory par ek ethical fictional study design karo.'],
+ ['Cells living organisms ki basic units hain.','Genetics se samajhte hain ki traits inherit kaise hote hain.','Ecology organisms aur environment ke relationships ka study hai.','Leaf mein kai cells alag roles nibhate hain.','Family tree se inherited trait ko samjha sakte ho.','Pond ecosystem mein plants, animals, water aur sunlight jude hain.','Simple ecosystem ka labeled model banao.'],
+ ['Motion time ke saath position ka badalna hai.','Energy transfer ho sakti hai aur uska form badal sakta hai.','Measurement mein units aur uncertainty dono aate hain.','Ball ka position 0 se 3 meter hona motion hai.','Friction se rolling ball ki kuch energy heat mein badalti hai.','5.0 cm ki reading ki limit measuring tool par depend karti hai.','Sample measurements se rolling ball ka motion model karo.'],
+ ['Ecosystem mein organisms aur unka physical environment aata hai.','Sampling mein bade group ke kuch parts se observations lete hain.','Pollution indicators environment ki quality ke aspects batate hain.','Pond ke plants, animals aur water ek ecosystem mein jude hain.','Bade area ko compare karne ke liye kai locations observe karo.','Same time ke fictional particulate readings compare karo.','Do locations ke fictional air-quality readings compare karo.'],
+ ['Force ek push ya pull hai jo motion badal sakta hai.','Structures connected parts se loads carry karte hain.','Material properties se strength, durability aur use par asar padta hai.','Loaded cart ki motion badalne ke liye push chahiye.','Bridge ka load uske supports tak transfer hota hai.','Steel aur timber ki strength aur durability alag hoti hai.','Bridge ka concept sketch banao aur uske loads identify karo.'],
+ ['Mechanism connected parts se motion transfer karta hai.','Thermodynamics systems mein energy aur heat ka study hai.','Material selection mein properties ko design needs se compare karte hain.','Chhota gear connected bade gear ko ghuma sakta hai.','Garam object thande surroundings ko heat de sakta hai.','Part ke mass aur strength ke liye aluminum aur steel compare karo.','Simple gear train draw karo aur gear sizes compare karo.'],
+ ['Voltage do points ke beech electrical potential difference hai.','Current electric charge flow hone ki rate hai.','Resistance current ke flow ka opposition batata hai.','Cell ke across 3 volts ka difference label karo.','1 ampere ka matlab har second 1 coulomb charge flow hona hai.','Fixed voltage par zyada resistance se simple resistor mein current kam hota hai.','Low-voltage circuit ka diagram paper par samjhao.'],
+ ['Sensors robot ya surroundings ki properties measure karte hain.','Actuators control signals ko physical movement mein badalte hain.','Feedback measurements se system ko target ke kareeb adjust karta hai.','Distance sensor robot ko wall ki doori bata sakta hai.','Motor control signal ko wheel movement mein badalti hai.','Robot measured position ko target se compare karke adjust kar sakta hai.','Simulated robot ka feedback loop draw karo.'],
+ ['Learning objective batata hai ki lesson ke end tak learner kya kar sakega.','Lesson planning mein objective ke hisaab se activities arrange karte hain.','Assessment check karta hai ki learner kya samajhta aur kar sakta hai.','Lesson ke end tak learner teen shapes ke naam bata sake.','Short demo ke baad learners ko example do.','Shapes identify karwa kar objective check karo.','Short check ke saath das minute ka lesson plan karo.'],
+ ['Learner analysis se needs aur pehle ka knowledge samajhte hain.','Storyboard learning experience ka sequence dikhata hai.','Formative assessment learning ke dauran feedback deta hai.','Beginner lesson se pehle learners ka existing knowledge check karo.','Start, explanation aur practice ke teen frames draw karo.','Lesson ka short question batata hai ki aur example kahan chahiye.','Beginner ke liye short lesson storyboard banao.'],
+ ['News judgment mein relevance aur public interest dekhte hain.','Interviewing mein purposeful questions se information lete hain.','Verification claims ko reliable evidence se check karta hai.','Town ka naya bus route kai residents ke liye relevant ho sakta hai.','Interview mein example aur date poochho.','Quoted number ko original public report se check karo.','Fictional interview notes se short report likho.'],
+ ['Continuity se shots ek scene mein naturally connect hote hain.','Pacing story ke aage badhne ki speed control karti hai.','Audio balance dialogue aur important sounds ko clear rakhta hai.','Do adjacent shots mein person ki position match karo.','Shorter shots sequence ko faster feel kara sakte hain.','Dialogue sunne ke liye background music dheema rakho.','Short storyboard ko three-scene sequence mein edit karo.'],
+ ['Keyframes animation ki important positions ya changes mark karte hain.','Timing batati hai ki movement mein kitna time lagta hai.','Spacing frames ke beech position ka change dikhati hai.','Ball ki highest aur lowest position ko keyframes banao.','24 frames per second par one-second move mein 24 frames honge.','Bounce ke top par paas-paas positions slow motion dikhati hain.','Bouncing ball ki teen key poses ka storyboard banao.'],
+ ['Legal reasoning relevant facts ko applicable rules se jodti hai.','Case analysis issue, reasoning aur decision identify karta hai.','Legal research authoritative sources aur jurisdiction check karta hai.','Fictional dispute ke facts aur relevant rules alag likho.','Classroom case mein issue aur reasoning identify karo.','Official source ki date aur jurisdiction check karo.','Fictional case ka issue aur reasoning summarize karo.'],
+ ['Policy problem public issue aur usse affected logon ko define karta hai.','Stakeholder analysis policy se affected groups identify karta hai.','Policy evaluation outcomes ko goal se compare karta hai.','Long bus wait commuters ko affect karne wala public issue hai.','Route change se affected riders, operators aur residents list karo.','Average wait time ko proposal ke goal se compare karo.','Do fictional public transport proposals compare karo.'],
+ ['Land use batata hai ki area housing, work ya recreation ke liye kaise use hota hai.','Transport planning mein log kaise move karte hain, yeh dekhte hain.','Spatial data information ko locations se jodta hai.','Map par housing, shops aur parks alag dikhao.','Homes se school tak walking aur bus routes compare karo.','Fictional park ke record ke saath location jodo.','Fictional map par walkable neighborhood sketch karo.'],
+ ['Circuit symbols diagram mein electrical components dikhate hain.','Voltage, current aur resistance ki measurement units alag hain.','Technical drawings components ki locations aur connections dikhati hain.','Classroom diagram mein cell ka standard symbol dekho.','Voltage ke liye volts aur current ke liye amperes likho.','Printed diagram mein component connections trace karo.','Classroom circuit diagram padho. Live equipment par kaam mat karo.'],
+ ['Engine system stored energy ko motion mein badalta hai.','Mechanical drawings parts aur unke relationships dikhati hain.','Service records observations aur completed work track karte hain.','Classroom engine diagram mein energy se motion ka change dekho.','Labeled drawing mein do parts ki position compare karo.','Fictional service record mein observation aur date likho.','Training diagram mein major components label karo.'],
+ ['Mise en place ka matlab ingredients ko pehle prepare aur organize karna hai.','Heat conduction, convection ya radiation se transfer hoti hai.','Recipe scaling mein servings ke hisaab se quantities badalte hain.','Cooking se pehle ingredients measure karo aur utensils rakho.','Pan conduction se food tak heat transfer karta hai.','Do ki jagah chhe servings ke liye har quantity ko 3 se multiply karo.','Do servings ki written recipe ko chhe servings ke liye scale karo.'],
+ ['Inventory demand ke liye available stock hai.','Lead time order se delivery tak ka time hai.','Forecasting available evidence se future demand estimate karti hai.','Shop mein 40 notebooks hain to inventory 40 hai.','Monday order aur Thursday delivery ka lead time three days hai.','Past weekly sales se next week ki demand estimate karo.','Weekly demand se fictional shop ka stock plan karo.'],
+ ['Cell biology cells ki structure aur function ka study hai.','Biomolecules mein proteins, carbohydrates aur nucleic acids aate hain.','Scientific controls tested effect ko doosri explanations se alag samajhne mein help karte hain.','Cell membrane cell ko surroundings se separate karti hai.','Proteins aur carbohydrates biomolecules ke do groups hain.','Comparison group study ke result ko samajhne mein help karta hai.','Major biomolecule groups ka concept map banao.'],
+ ['Audience woh group hai jiske liye writing banayi jaati hai.','Structure ideas ko clear sequence mein arrange karta hai.','Revision first draft ki clarity aur flow improve karta hai.','Beginner guide mein familiar examples use karo.','Article ko introduction, examples aur conclusion mein arrange karo.','Draft dobara padhkar repeat hone wale ideas hatao.','Beginner ke liye short explainer likho aur revise karo.'],
+ ['Soil properties mein texture, water retention aur nutrients aate hain.','Crop cycle sowing se harvest tak ke stages dikhata hai.','Field observations growing area ki conditions record karte hain.','Do soils ka texture aur water retention alag ho sakta hai.','Sowing se harvest tak crop cycle record karo.','Do fictional fields mein same observations record karo.','Do fictional fields ke soil observations compare karo.'],
+ ['Skill progression complex movement ko small learning steps mein todti hai.','Session planning objectives, practice aur recovery ko balance karti hai.','Performance feedback improve karne layak observable actions batata hai.','Basic movement ko kuch simple practice steps mein baanto.','Session mein warm-up, practice aur rest rakho.','Feedback mein ek specific action batao jise learner adjust kar sake.','Rest breaks ke saath beginner sports session plan karo.']
+];
+
+Object.assign(exports,{hinglishRows});
+},
+"lib/fit.mjs":(exports,load)=>{
+const { careers } = load("lib/careers.mjs");
+const interests=[
+  ['Technology','Technology'],['Design','Design'],['Business','Business'],['Health','Health'],['Science','Science'],
+  ['Engineering','Engineering'],['Education','Education'],['Creative','Creative'],['Public service','Public service'],['Trades','Trades']
+];
+const activities=[
+  ['Build or solve problems',['Technology','Engineering','Trades']],
+  ['Create or communicate ideas',['Design','Creative','Education']],
+  ['Work with people',['Health','Education','Public service']],
+  ['Analyze evidence or numbers',['Science','Business','Technology']],
+  ['Plan systems or services',['Business','Engineering','Public service','Design']]
+];
+const studyOptions=[['explore','Keep study options open'],['degree','Explore degree routes'],['skills','Explore portfolio or training routes']];
+function validFit(f) {
+  return f && interests.some(([id])=>id===f.interest) && Number.isInteger(f.activity) &&
+    f.activity>=0 && f.activity<activities.length && studyOptions.some(([id])=>id===f.study);
+}
+function recommend(f) {
+  if(!validFit(f))return [];
+  return careers.map(c=>{
+    const reasons=[];let score=0;
+    if(c.category===f.interest){score+=4;reasons.push('Matches your selected field');}
+    if(activities[f.activity][1].includes(c.category)){score+=2;reasons.push('Related to your preferred activity');}
+    if(f.study==='degree' && /BSc|BTech|BDes|BArch|BCom|BBA|MBBS|BA |LLB|degree/i.test(c.route)){
+      score+=1;reasons.push('Includes a degree route');
+    }
+    if(f.study==='skills' && /portfolio|skills|apprentice|diploma|experience|training|showreel/i.test(c.route)){
+      score+=1;reasons.push('Includes a skills or training route');
+    }
+    return {career:c.id,score,reasons};
+  }).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score).slice(0,6);
+}
+
+Object.assign(exports,{interests,activities,studyOptions,validFit,recommend});
+},
+"public/app.mjs":(exports,load)=>{
+const { careers, categories, findCareer } = load("lib/careers.mjs");
+const { aptitude, lessonFor } = load("lib/learning.mjs");
+const { localizedNote, localizedTask, aptitudeText, studyGuidance } = load("lib/languages.mjs");
+const { localizedExample } = load("lib/examples.mjs");
+const { interests, activities, studyOptions, recommend } = load("lib/fit.mjs");
+const { icon, categoryIcon } = load("public/icons.mjs");
+const { translate } = load("public/labels.mjs");
+const { playerMarkup, mountPlayer } = load("public/player.mjs");
+const app=document.querySelector('#app'), modalRoot=document.querySelector('#modal-root'), toast=document.querySelector('#toast');
+const ui={page:'overview',filter:'All fields',search:'',stage:0,mobile:false,modal:null,quiz:null,admin:null,adminLogin:false,busy:false,editFit:false};
+let profile, config, disposePlayer=null, toastTimer;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=key=>translate(key,profile?.language || 'en');
+const L=key=>esc(t(key));
+const allCareers=()=>[...careers,...(profile?.custom || [])];
+const current=()=>findCareer(profile?.selected) || profile?.custom?.find(c=>c.id===profile.selected);
+const done=(c=current())=>c ? profile.progress[c.id] || [] : [];
+const stageOpen=(s,c=current())=>s===0 || done(c).includes(s-1);
+const paidLock=s=>config.paymentsEnabled && !profile.paid && s>0;
+const colors={Technology:['#e9e4ff','#6044c4'],Design:['#fce4f0','#b43e78'],Business:['#fff0d3','#986018'],Health:['#dff4e9','#257654'],Science:['#dff2fb','#226b92'],Engineering:['#e1eaff','#395fbd'],Education:['#f1e6ff','#8145b8'],Creative:['#ffe5dc','#b04e2b'],'Public service':['#e3eee8','#3d7055'],Trades:['#f6e8d4','#8c632b']};
+const pages=[['overview','Overview','overview'],['library','Career library','library'],['finder','Career finder','target'],['roadmap','My roadmap','roadmap'],['studio','Learning studio','studio'],['aptitude','Aptitude check','aptitude'],['guide','AI guide','chat']];
+const titles=Object.fromEntries([...pages,['admin','Admin panel','admin']].map(([id,label])=>[id,label]));
+const brandMark=`<span class="brandmark"><svg width="27" height="27" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m16 3 4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#fff" opacity=".95"/><path d="m16 10 2 6-2 6-2-6z" fill="#795de4"/></svg></span>`;
+function notify(message) {
+  toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove('show'),3500);
+}
+async function api(path,body,method='POST') {
+  const response=await fetch('/api/'+path,body===undefined ? {} : {method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const data=await response.json();
+  if(!response.ok){const e=new Error(data.error || 'Something went wrong.');e.status=response.status;throw e;}
+  return data;
+}
+async function update(path,body) {
+  const data=await api(path,body);
+  if(data.profile)profile=data.profile;
+  return data;
+}
+function cIcon(c,size=25) {
+  const [bg,fg]=colors[c.category] || colors.Technology;
+  const name=c.id==='data-analyst'?'chart':c.id==='software-developer'?'code':categoryIcon[c.category] || 'cap';
+  return `<span class="career-icon" style="background:${bg};color:${fg}">${icon(name,size)}</span>`;
+}
+function navButton(id,label,ico) {
+  return `<button type="button" data-action="nav" data-page="${id}" class="${ui.page===id?'active':''}" ${ui.page===id?'aria-current="page"':''}>${icon(ico)} ${L(label)}</button>`;
+}
+function languageSelect() {
+  return `<label class="select-wrap">${icon('globe',17)}<span class="sr-only">Language</span><select data-change="language" aria-label="Language">
+    ${[['en','English'],['hi','हिन्दी'],['hinglish','Hinglish']].map(([v,l])=>`<option value="${v}" ${profile.language===v?'selected':''}>${l}</option>`).join('')}</select></label>`;
+}
+function shell(content) {
+  return `<div class="shell">
+    <div class="mobile-overlay ${ui.mobile?'open':''}" data-action="menu"></div>
+    <aside class="sidebar ${ui.mobile?'open':''}">
+      <button class="brand" data-action="nav" data-page="overview">${brandMark}<span><strong>CareerTrail</strong><small>LEARNING STUDIO</small></span></button>
+      <p class="nav-label">Workspace</p><nav class="nav" aria-label="Main navigation">
+      ${pages.map(p=>navButton(...p)).join('')}
+      </nav><hr class="nav-sep"><nav class="nav" aria-label="Administration">${navButton('admin','Admin panel','admin')}</nav>
+      <div class="side-bottom"><button class="pass-card" data-action="pass">
+        <span class="pass-title">${icon('sparkle',17)} ${L('Learning pass')}</span>
+        <p>${profile.paid?'Full access active':config.paymentsEnabled?'₹20 per learner · View access':'₹20 plan · Demo access open'}</p>
+      </button></div>
+    </aside>
+    <main class="main"><header class="topbar">
+      <div class="crumb"><button class="icon-btn menu-btn" data-action="menu" aria-label="Open navigation">${icon('menu')}</button><span>${L('Workspace')}</span>${icon('chevron',14)}<strong>${L(titles[ui.page])}</strong></div>
+      <div class="top-actions">${languageSelect()}<button class="profile-btn" data-action="preferences" aria-label="Learner preferences"><span class="avatar">L</span><span class="profile-label">${L('Learner')}</span>${icon('down',14)}</button></div>
+    </header><div class="content">${window.CAREERTRAIL_STANDALONE?'<div class="notice" style="margin-bottom:16px">Offline preview · Learning progress stays in this browser. Live AI and payments require the server version.</div>':''}${content}</div></main></div>`;
+}
+function card(c) {
+  return `<article class="career-card"><div class="card-top">${cIcon(c)}<span class="tag">${L(c.category)}</span></div>
+    <h3>${esc(c.title)}</h3><p class="route-text">${esc(c.route)}</p>
+    <div class="card-foot"><button class="text-btn" data-action="select" data-id="${esc(c.id)}">${L('View path')} ${icon('arrow',16)}</button></div></article>`;
+}
+const featured=['data-analyst','product-designer','doctor','software-developer','business-analyst','civil-engineer'];
+function filteredCareers() {
+  const q=ui.search.trim().toLowerCase();
+  let list=allCareers().filter(c=>(ui.filter==='All fields' || c.category===ui.filter) &&
+    (!q || [c.title,c.category,c.route,...c.topics.map(x=>x.name)].join(' ').toLowerCase().includes(q)));
+  if(ui.page==='overview' && ui.filter==='All fields' && !q) list=featured.map(findCareer).filter(Boolean);
+  return list;
+}
+function gridHTML() {
+  const list=filteredCareers();
+  return list.length ? list.map(card).join('') : `<div class="panel empty"><h3>No matching careers</h3><p class="muted">Try another search or create a custom roadmap when AI is enabled.</p></div>`;
+}
+function librarySection() {
+  return `<section class="section" id="career-explore">
+    <div class="section-head"><div><h2>${L('Explore career paths')}</h2><p>${L('Choose a field to see its study route and learning roadmap.')}</p></div>
+      <label class="searchbox">${icon('search',18)}<span class="sr-only">Search careers</span><input data-search value="${esc(ui.search)}" placeholder="${L('Search careers')}"></label></div>
+    <div class="filters" aria-label="Career categories">${['All fields',...categories].map(c=>`<button class="chip ${ui.filter===c?'active':''}" data-action="filter" data-filter="${esc(c)}" aria-pressed="${ui.filter===c}">${L(c)}</button>`).join('')}</div>
+    <div class="career-grid" id="career-grid">${gridHTML()}</div>
+    <div class="actions" style="margin-top:17px">
+    ${ui.page==='overview'?`<button class="btn ghost" data-action="nav" data-page="library">${L('View all careers')} ${icon('arrow',16)}</button>`:''}
+    <button class="btn ghost" data-action="custom">${icon('sparkle',16)} ${L('Custom roadmap')}</button></div>
+  </section>`;
+}
+function overview() {
+  return `<section class="hero">
+    <div class="hero-copy"><span class="eyebrow">${icon('sparkle',13)} ${L('Your career workspace')}</span>
+      <h1>${L('Find your path.')}</h1>
+      <p>${L('Explore careers, learn the fundamentals and build skills at your own pace.')}</p>
+      <div class="actions"><button class="btn primary" data-action="explore">${L('Explore careers')} ${icon('arrow',17)}</button>
+      <button class="btn secondary" data-action="nav" data-page="aptitude">${icon('aptitude',17)} ${L('Check my strengths')}</button></div>
+    </div><img class="hero-art" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NjAgMzAwIiBmaWxsPSJub25lIj4KIDxkZWZzPgogIDxsaW5lYXJHcmFkaWVudCBpZD0icGFwZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTllMWZmIi8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9InZpb2xldCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNhODhjZmYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2ODUxZGMiLz48L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0ibWludCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNkMGY0ZGYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM4OWQ3YjUiLz48L2xpbmVhckdyYWRpZW50PgogIDxmaWx0ZXIgaWQ9InNoYWRvdyIgeD0iLTMwJSIgeT0iLTQwJSIgd2lkdGg9IjE3MCUiIGhlaWdodD0iMjAwJSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iOCIvPjwvZmlsdGVyPgogPC9kZWZzPgogPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTUxIiByPSIxMzAiIGZpbGw9IiNkY2QwZmYiIG9wYWNpdHk9Ii41NSIvPgogPGNpcmNsZSBjeD0iMzAwIiBjeT0iMTUxIiByPSIxMTIiIHN0cm9rZT0iI2JiYThmOCIgc3Ryb2tlLWRhc2hhcnJheT0iMyA3IiBvcGFjaXR5PSIuNyIvPgogPHBhdGggZD0iTTQyIDI0NCBDOTUgMjQ2IDk3IDE4OCAxNjQgMTkzIFMyMzcgMjQ0IDI4NCAxOTEgUzM3MCAxMTYgNDU0IDEzMCBTNTEwIDk3IDUzNSA3NyIgc3Ryb2tlPSIjOTI3OGViIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWRhc2hhcnJheT0iNSA4Ii8+CiA8ZWxsaXBzZSBjeD0iMzAxIiBjeT0iMjU1IiByeD0iMTc4IiByeT0iMTYiIGZpbGw9IiM3MDU3YjgiIG9wYWNpdHk9Ii4xOSIgZmlsdGVyPSJ1cmwoI3NoYWRvdykiLz4KIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwNiAxMzQpIHJvdGF0ZSgtOSkiPgogIDxyZWN0IHg9IjQiIHk9IjciIHdpZHRoPSIxMTEiIGhlaWdodD0iOTIiIHJ4PSIxNSIgZmlsbD0iI2FjOTVmMSIvPgogIDxyZWN0IHdpZHRoPSIxMTEiIGhlaWdodD0iOTIiIHJ4PSIxNSIgZmlsbD0idXJsKCNwYXBlcikiIHN0cm9rZT0iIzliODNlOSIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICA8cmVjdCB4PSIxMyIgeT0iMTQiIHdpZHRoPSIzNCIgaGVpZ2h0PSIzNCIgcng9IjkiIGZpbGw9IiNlMGQ1ZmYiLz4KICA8Y2lyY2xlIGN4PSIyOCIgY3k9IjI4IiByPSI3IiBzdHJva2U9IiM2OTUwY2UiIHN0cm9rZS13aWR0aD0iMi41Ii8+CiAgPHBhdGggZD0ibTMzIDMzIDYgNiIgc3Ryb2tlPSIjNjk1MGNlIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE1IDYyaDcyTTE1IDcyaDQ4IiBzdHJva2U9IiNhYjk5ZTUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHRleHQgeD0iNTQiIHk9IjM1IiBmb250LWZhbWlseT0iU2Vnb2UgVUksQXJpYWwiIGZvbnQtc2l6ZT0iMTAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM2MDQ4YmQiPkV4cGxvcmU8L3RleHQ+CiA8L2c+CiA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzIgNzMpIHJvdGF0ZSg1KSI+CiAgPHJlY3QgeD0iNCIgeT0iOCIgd2lkdGg9IjExNSIgaGVpZ2h0PSIxMTIiIHJ4PSIxNyIgZmlsbD0iIzY1NTBjMSIvPgogIDxyZWN0IHdpZHRoPSIxMTUiIGhlaWdodD0iMTEyIiByeD0iMTciIGZpbGw9InVybCgjdmlvbGV0KSIgc3Ryb2tlPSIjNzc1ZGUxIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxwYXRoIGQ9Im0yMCAzNSAzNy0xNiAzNyAxNi0zNyAxNy0zNy0xN1oiIGZpbGw9IiNlN2RkZmYiIHN0cm9rZT0iI2Y1ZWZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMzIgNDJ2MTdjMTIgMTMgMzcgMTMgNDkgMFY0MmwtMjQgMTEtMjUtMTFaIiBmaWxsPSIjYzZiM2ZmIi8+CiAgPHBhdGggZD0iTTk0IDM2djI0IiBzdHJva2U9IiNmN2Q4OTQiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iOTQiIGN5PSI2MyIgcj0iNCIgZmlsbD0iI2Y3ZDg5NCIvPgogIDx0ZXh0IHg9IjU3IiB5PSI5MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSJ3aGl0ZSI+TGVhcm48L3RleHQ+CiA8L2c+CiA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNjUgMTYwKSByb3RhdGUoOCkiPgogIDxyZWN0IHg9IjQiIHk9IjciIHdpZHRoPSIxMDQiIGhlaWdodD0iODUiIHJ4PSIxNSIgZmlsbD0iIzc2YmU5ZiIvPgogIDxyZWN0IHdpZHRoPSIxMDQiIGhlaWdodD0iODUiIHJ4PSIxNSIgZmlsbD0idXJsKCNtaW50KSIgc3Ryb2tlPSIjNzViODlkIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxwYXRoIGQ9Ik0yMCA1M1Y0MWgxMXYxMm03IDBWMzJoMTF2MjFtNyAwVjIzaDExdjMwIiBmaWxsPSIjZjBmZmY2IiBzdHJva2U9IiMzOTg2NmQiIHN0cm9rZS13aWR0aD0iMS41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0ibTc2IDM0IDUgNSAxMC0xMiIgc3Ryb2tlPSIjMzk4NjZkIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDx0ZXh0IHg9IjUyIiB5PSI3MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsIiBmb250LXNpemU9IjEyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMjg2YjU1Ij5CdWlsZDwvdGV4dD4KIDwvZz4KIDxnIGZpbGw9IiM5Njc4ZWUiPgogIDxwYXRoIGQ9Im0xMzcgNjQgMyA4IDggMy04IDMtMyA4LTMtOC04LTMgOC0zIDMtOFoiLz4KICA8cGF0aCBkPSJtNDM5IDUzIDIgNiA2IDItNiAyLTIgNi0yLTYtNi0yIDYtMiAyLTZaIi8+CiAgPGNpcmNsZSBjeD0iMTkyIiBjeT0iOTYiIHI9IjMiLz48Y2lyY2xlIGN4PSI0NzYiIGN5PSIxNDYiIHI9IjMiLz4KIDwvZz4KIDxnIGZpbGw9IiNmZmI5NWUiPjxwYXRoIGQ9Im0yMDUgMzcgMyA4IDggMy04IDMtMyA4LTMtOC04LTMgOC0zIDMtOFoiLz48Y2lyY2xlIGN4PSIzNTEiIGN5PSI0NyIgcj0iMyIvPjwvZz4KIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU4IDIwMSkiPjxjaXJjbGUgY3g9IjkiIGN5PSI5IiByPSI4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiM5Njc4ZWUiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgY3g9IjkiIGN5PSI5IiByPSIzIiBmaWxsPSIjOTY3OGVlIi8+PC9nPgo8L3N2Zz4K" alt="" aria-hidden="true">
+  </section>${librarySection()}`;
+}
+function library() {
+  return `<div class="page-head"><span class="mini-label">Career discovery</span><h1>${L('Career library')}</h1><p>Explore study routes across ${allCareers().length} careers. Entry requirements vary by location.</p></div>${librarySection()}`;
+}
+function finder() {
+  const fit=profile.fit;
+  const form=`<form class="panel" data-form="fit" style="max-width:720px">
+    <div class="field"><label for="fit-interest">${L('Which field interests you most?')}</label>
+      <select id="fit-interest" name="interest">${interests.map(([id,label])=>`<option value="${esc(id)}" ${fit?.interest===id?'selected':''}>${L(label)}</option>`).join('')}</select></div>
+    <div class="field"><label for="fit-activity">${L('What do you enjoy doing?')}</label>
+      <select id="fit-activity" name="activity">${activities.map(([label],i)=>`<option value="${i}" ${fit?.activity===i?'selected':''}>${L(label)}</option>`).join('')}</select></div>
+    <div class="field"><label for="fit-study">${L('Which study route would you explore?')}</label>
+      <select id="fit-study" name="study">${studyOptions.map(([id,label])=>`<option value="${id}" ${fit?.study===id?'selected':''}>${L(label)}</option>`).join('')}</select></div>
+    <button class="btn primary" type="submit">${L('Show career ideas')} ${icon('arrow',16)}</button>
+  </form>`;
+  const results=fit && !ui.editFit ? `<div class="notice" style="margin-bottom:16px">${L('These ideas match your stated interests and study preferences. Explore the routes and decide what feels right for you.')}</div>
+    <div class="career-grid">${recommend(fit).map(r=>{
+      const c=findCareer(r.career);
+      return `<article class="career-card"><div class="card-top">${cIcon(c)}<span class="tag">${L(c.category)}</span></div>
+        <h3>${esc(c.title)}</h3><p class="route-text">${esc(c.route)}</p>
+        <p class="muted">${r.reasons.map(x=>L(x)).join(' · ')}</p><div class="card-foot">
+        <button class="text-btn" data-action="select" data-id="${esc(c.id)}">${L('View path')} ${icon('arrow',16)}</button></div></article>`;
+    }).join('')}</div><button class="btn ghost" style="margin-top:16px" data-action="edit-fit">${L('Edit answers')}</button>` : form;
+  return `<div class="page-head"><span class="mini-label">Career discovery</span><h1>${L('Career finder')}</h1>
+    <p>${L('Explore ideas based on your interests and preferred way of learning.')}</p></div>${results}`;
+}
+function emptyCareer() {
+  return `<div class="panel empty"><span class="career-icon" style="background:#eee8ff;color:#6044c4">${icon('roadmap',27)}</span>
+    <h2>${L('Choose a career first')}</h2><p class="muted">${L('Select a career from the library to build your learning path.')}</p>
+    <button class="btn primary" data-action="nav" data-page="library">${L('Back to library')} ${icon('arrow',16)}</button></div>`;
+}
+function progressBar(c) {
+  const n=done(c).length;
+  return `<div class="mini-label">${L('Learning progress')}</div><div class="progress-track"><div class="progress-fill" style="width:${n/3*100}%"></div></div><p class="muted">${n} / 3 lessons complete</p>`;
+}
+function roadmap() {
+  const c=current();
+  return `<div class="page-head"><span class="mini-label">Learning workspace</span><h1>${L('Career roadmap')}</h1><p>${L('Follow the theory, check your understanding, then put it into practice.')}</p></div>`+
+  (!c?emptyCareer():`
+    <div class="route-banner">${cIcon(c,30)}<div><span class="mini-label">${L(c.category)}</span><h2>${esc(c.title)}</h2><p class="muted">${esc(c.route)}</p></div></div>
+    <div class="two-col"><section class="panel"><h2>${L('Study in order')}</h2>
+      ${c.topics.map((topic,i)=>{
+        const complete=done(c).includes(i), locked=!stageOpen(i,c), pay=paidLock(i);
+        return `<div class="step"><div class="step-number">${complete?icon('check',18):String(i+1).padStart(2,'0')}</div>
+          <div class="step-body"><h3>${esc(topic.name)}</h3><p>${esc(localizedNote(c,i,profile.language))}</p>
+          <button class="text-btn" style="margin-top:9px" data-action="${pay?'pass':locked?'locked':'lesson'}" data-stage="${i}">
+          ${icon(pay||locked?'lock':'play',15)} ${pay?L('Unlock full path'):locked?L('Locked'):complete?L('Review lesson'):L('Open lesson')}</button></div></div>`;
+      }).join('')}
+    </section><aside class="stack"><div class="panel">${progressBar(c)}</div>
+    <div class="panel"><h3>${L('Final project')}</h3><p class="muted" style="margin-top:8px">${esc(localizedTask(c,2,profile.language,c.project))}</p></div>
+    <div class="notice">Degree and licensing routes vary by country and institution. Verify current requirements with the official provider.</div>
+    <button class="btn ghost" data-action="nav" data-page="library">${L('Back to library')}</button></aside></div>`);
+}
+function studio() {
+  const c=current();
+  if(!c)return `<div class="page-head"><h1>${L('Learning studio')}</h1></div>`+emptyCareer();
+  const s=ui.stage, lesson=lessonFor(c,s);
+  if(!stageOpen(s,c)||paidLock(s))return roadmap();
+  const levelHint=studyGuidance(profile.level,profile.age,profile.language);
+  const optText=o=>{const i=c.topics.findIndex(x=>x.explanation===o);return i>=0?localizedNote(c,i,profile.language):o;};
+  return `<div class="page-head"><span class="mini-label">${esc(c.title)}</span><h1>${L('Learning studio')}</h1><p>${L('Lesson')} ${s+1} / 3 · ${esc(c.topics[s].name)}</p></div>
+    <div class="lesson-nav">${c.topics.map((x,i)=>`<button class="chip ${i===s?'active':''}" data-action="lesson" data-stage="${i}">${done(c).includes(i)?'✓ ':''}${i+1}. ${esc(x.name)} ${!stageOpen(i,c)||paidLock(i)?' 🔒':''}</button>`).join('')}</div>
+    <div class="two-col"><section class="panel"><span class="mini-label">${L('Theory')}</span><h2>${esc(lesson.title)}</h2>
+      <p class="muted" style="font-size:16px;margin:10px 0">${esc(localizedNote(c,s,profile.language))}</p>
+      <h3>${L('Animated lesson')}</h3>${playerMarkup(profile.language)}
+      <details class="notice"><summary>${L('Lesson transcript')}</summary><p>${esc(localizedNote(c,s,profile.language))}</p>
+      <p>${esc(localizedExample(c,s,profile.language))}</p><p>${esc(localizedTask(c,s,profile.language,lesson.task))}</p></details>
+      <hr><form data-form="lesson">
+        <span class="mini-label">${L('Knowledge check')}</span><h3 style="margin:6px 0">${esc(profile.language==='en'?lesson.question:(profile.language==='hi'?'सही विवरण चुनें':'Sahi description chuno')+' · '+lesson.title)}</h3>
+        ${lesson.options.map((o,i)=>`<label class="option"><input type="radio" name="answer" value="${i}" required><span>${esc(optText(o))}</span></label>`).join('')}
+        <hr><span class="mini-label">${L('Practice')}</span><p class="muted" style="margin:7px 0">${esc(localizedTask(c,s,profile.language,lesson.task))}</p>
+        <div class="field"><label for="response">${L('Your response')}</label><textarea id="response" name="response" minlength="15" maxlength="2000" required placeholder="${L('Write your response')}"></textarea></div>
+        <button class="btn primary" type="submit">${L('Complete lesson')} ${icon('check',16)}</button>
+      </form></section>
+      <aside class="stack"><div class="panel">${progressBar(c)}</div>
+      <div class="notice"><strong>${L(profile.level[0].toUpperCase()+profile.level.slice(1))}</strong><p style="margin:6px 0 0">${esc(levelHint)}</p></div>
+      <button class="btn ghost" data-action="nav" data-page="guide">${icon('chat',17)} Ask the guide</button>
+      <button class="btn ghost" data-action="nav" data-page="roadmap">${icon('roadmap',17)} ${L('My roadmap')}</button></aside></div>`;
+}
+const skillCareers={
+  'Numerical reasoning':['data-analyst','economist'],
+  'Pattern recognition':['animator','ai-engineer'],
+  'Verbal reasoning':['teacher','writer'],
+  'Logical reasoning':['software-developer','civil-engineer']
+};
+function aptitudePage() {
+  const quiz=ui.quiz;
+  let body;
+  if(quiz && quiz.index<aptitude.length) {
+    const q=aptitudeText(quiz.index,profile.language,aptitude[quiz.index]);
+    const answered=quiz.answers[quiz.index]!==undefined;
+    body=`<div class="panel"><span class="mini-label">${L('Question')} ${quiz.index+1} / ${aptitude.length}</span>
+      <div class="progress-track"><div class="progress-fill" style="width:${(quiz.index+1)/aptitude.length*100}%"></div></div>
+      <h2 style="font-size:23px;margin:15px 0">${esc(q.q)}</h2>
+      ${q.a.map((a,i)=>`<button class="option" style="width:100%;text-align:left;background:${answered&&i===q.correct?'#eaf8ef':answered&&quiz.answers[quiz.index]===i?'#fff3e0':'white'}" data-action="quiz-answer" data-index="${i}" ${answered?'disabled':''}>${esc(a)}</button>`).join('')}
+      ${answered?`<div class="notice" style="margin:13px 0">${esc(q.why)}</div><button class="btn primary" data-action="quiz-next">${L(quiz.index===aptitude.length-1?'See results':'Next question')} ${icon('arrow',16)}</button>`:''}</div>`;
+  } else if(profile.aptitudeResult) {
+    const result=profile.aptitudeResult;
+    const skills=Object.entries(result.skills).sort((a,b)=>b[1].correct-a[1].correct);
+    const top=skills.filter(([,v])=>v.correct===skills[0][1].correct).map(([k])=>k);
+    const needs=skills.filter(([,v])=>v.correct< v.total).map(([k])=>k);
+    const suggested=[...new Set(top.flatMap(k=>skillCareers[k] || []))].slice(0,4);
+    body=`<div class="panel"><span class="mini-label">${L('Your results')}</span><h2>${result.score} / ${aptitude.length}</h2>
+      <p class="muted">This is a short practice check, and cannot measure IQ or determine your career.</p>
+      ${skills.map(([name,v])=>`<div class="table-row"><strong>${esc(name)}</strong><span>${v.correct} / ${v.total}</span></div>`).join('')}
+      <h3 style="margin-top:18px">${L('Areas to practice')}</h3><p class="muted">${needs.length?esc(needs.join(', ')):'Try a harder variety of questions to keep practicing.'}</p>
+      <h3 style="margin-top:16px">${L('Strengths to explore')}</h3><p class="muted">These sample careers use some of the skills you practiced. Explore your interests and study options too.</p>
+      <div class="actions" style="margin:12px 0">${suggested.map(id=>`<button class="btn ghost small" data-action="select" data-id="${id}">${esc(findCareer(id)?.title)}</button>`).join('')}</div>
+      <button class="btn primary" data-action="quiz-start">${L('Try again')}</button></div>`;
+  } else {
+    body=`<div class="panel"><div class="career-icon" style="background:#eee8ff;color:#6044c4">${icon('aptitude',27)}</div>
+      <h2 style="margin-top:15px">${L('8 short questions')}</h2><p class="muted">Practice numerical, verbal, pattern and logical reasoning. See explanations and areas to practice afterward.</p>
+      <div class="notice" style="margin:15px 0">${L('This is a learning exercise, not a standardized IQ test or a measure of your potential.')}</div>
+      <button class="btn primary" data-action="quiz-start">${L('Start check')} ${icon('arrow',16)}</button></div>`;
+  }
+  return `<div class="page-head"><span class="mini-label">Self discovery</span><h1>${L('Aptitude & reasoning check')}</h1>
+    <p>${L('Explore how you approach a few different kinds of questions.')}</p></div><div style="max-width:760px">${body}</div>`;
+}
+function guide() {
+  const c=current(), chats=profile.chats.filter(x=>x.career===c?.id);
+  const ai=Boolean(config.aiAvailable && profile.aiConsent);
+  return `<div class="page-head"><span class="mini-label">Learning support</span><h1>${L('AI guide')}</h1>
+    <p>${L('Ask about a career, its study route or the concepts in your roadmap.')}</p></div>
+    <div class="two-col"><section class="panel">
+      <div class="field"><label for="guide-career">${L('Choose a career')}</label><select id="guide-career" data-change="career">
+        <option value="">Select a career</option>${allCareers().map(x=>`<option value="${esc(x.id)}" ${c?.id===x.id?'selected':''}>${esc(x.title)}</option>`).join('')}</select></div>
+      ${c?`<div class="notice">${L(ai?'AI tutor connected':'Lesson library guide')} · ${ai?'Responses may be imperfect. Verify important details.':'Enable AI processing in preferences and configure an API key for conversational AI.'}</div>
+        <div class="chat-log" id="chat-log" style="margin-top:14px" aria-live="polite">
+          <div class="bubble bot"><small>CareerTrail</small>We can explore ${esc(c.title)}. Ask where to start, which degree routes to check, or explain a topic.</div>
+          ${chats.map(x=>`<div class="bubble user"><small>You</small>${esc(x.message)}</div><div class="bubble bot"><small>${esc(x.source)}</small>${esc(x.reply)}</div>`).join('')}
+        </div>
+        <div class="actions">${['Where should I start?','Which degree should I explore?','How can I improve?'].map(q=>`<button class="chip" data-action="suggest" data-text="${esc(t(q))}">${L(q)}</button>`).join('')}</div>
+        <form class="chat-form" data-form="chat"><input name="message" maxlength="1200" required placeholder="${L('Ask your guide')}" aria-label="Your question">
+          <button class="btn primary" type="submit" ${ui.busy?'disabled':''}>${icon('send',17)} ${L('Send')}</button></form>`
+        :`<p class="muted">${L('Choose a career to start the conversation.')}</p>`}
+    </section><aside class="stack"><div class="panel"><h3>${L('How the guide helps')}</h3>
+      <p class="muted" style="margin-top:8px">The guide can explain lessons and point out gaps. Career fit depends on interests, opportunities and practice. Its suggestions are not a guarantee.</p></div>
+      <button class="btn ghost" data-action="preferences">${icon('settings',17)} ${L('Preferences')}</button></aside></div>`;
+}
+function admin() {
+  if(window.CAREERTRAIL_STANDALONE) return `<div class="page-head"><span class="mini-label">Local preview</span><h1>${L('Admin panel')}</h1></div>
+    <div class="panel"><h2>Owner dashboard preview</h2><p class="muted">This single-file version stores one profile in this browser. Live learner management, AI and payment approval require the server version.</p>
+    <div class="table-row"><strong>Local profiles</strong><span>1</span></div>
+    <div class="table-row"><strong>Selected career</strong><span>${esc(current()?.title || 'None')}</span></div></div>`;
+  if(!ui.admin) return `<div class="page-head"><span class="mini-label">Owner workspace</span><h1>${L('Admin panel')}</h1>
+    <p>Sign in to manage access and review payment requests.</p></div>
+    <form class="panel" data-form="admin-login" style="max-width:460px"><h2>Owner sign in</h2>
+    <div class="field"><label for="admin-password">Admin password</label><input id="admin-password" name="password" type="password" required autocomplete="current-password"></div>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="muted" style="margin-top:12px">Use the password configured on the server. In local demo mode, a temporary password appears in the server console.</p></form>`;
+  const a=ui.admin;
+  return `<div class="page-head"><span class="mini-label">Owner workspace</span><h1>${L('Admin panel')}</h1><p>Manage the ₹20 learning pass and review access requests.</p></div>
+    <div class="metric-grid">${[['Learner profiles',a.users],['Selected paths',a.activePaths],['Paid access',a.paid]].map(([k,v])=>`<div class="panel metric"><span class="mini-label">${k}</span><strong>${v}</strong></div>`).join('')}</div>
+    <div class="two-col" style="margin-top:17px"><section class="panel"><h2>Payment requests</h2>
+      <p class="muted">Confirm each ₹20 payment in your payment account before approving access.</p>
+      ${a.requests.length?a.requests.map(r=>`<div class="table-row"><div><strong>${esc(r.userId)}</strong> · ${esc(r.reference)}
+        <p class="muted">${esc(new Date(r.created).toLocaleDateString())} · ${esc(r.status)}</p></div>
+        ${r.status==='pending'?`<button class="btn primary small" data-action="approve" data-id="${esc(r.id)}">Approve</button>`:''}</div>`).join(''):'<p class="muted" style="margin-top:16px">No payment requests yet.</p>'}</section>
+      <form class="panel" data-form="admin-settings"><h2>Access settings</h2>
+      <div class="field"><label for="payment-url">HTTPS payment link</label><input id="payment-url" name="paymentUrl" type="url" placeholder="https://…" value="${esc(a.settings.paymentUrl)}"></div>
+      <label class="check-line"><input type="checkbox" name="paymentsEnabled" ${a.settings.paymentsEnabled?'checked':''}> Enable ₹20 paid access</label>
+      <p class="muted" style="margin:10px 0">Set the link to collect ₹20 in your payment provider. Approval is manual.</p>
+      <button class="btn primary" type="submit">Save settings</button><hr>
+      <p class="muted">AI service: ${a.aiAvailable?'Configured':'Not configured'}</p>
+      <button type="button" class="btn ghost small" data-action="admin-logout" style="margin-top:12px">Sign out</button></form></div>`;
+}
+function render() {
+  if(disposePlayer){disposePlayer();disposePlayer=null;}
+  const pagesRender={overview,library,finder,roadmap,studio,aptitude:aptitudePage,guide,admin};
+  app.innerHTML=shell((pagesRender[ui.page] || overview)());
+  document.documentElement.lang=profile.language==='hi'?'hi':'en';
+  if(ui.page==='studio') {
+    const c=current(), canvas=document.querySelector('#lesson-canvas');
+    if(c && canvas) {
+      const s=ui.stage,l=lessonFor(c,s), note=localizedNote(c,s,profile.language), task=localizedTask(c,s,profile.language,l.task);
+      disposePlayer=mountPlayer(canvas,[
+        {label:'Explore',title:l.title,text:note},
+        {label:'Worked example',title:l.title,text:localizedExample(c,s,profile.language)},
+        {label:'Practice',title:profile.language==='hi'?'अभ्यास':profile.language==='hinglish'?'Practice':'Try it',text:task}
+      ],profile.language);
+    }
+  }
+}
+function closeModal() {ui.modal=null;modalRoot.innerHTML='';}
+function modal(title,content) {
+  ui.mobile=false;ui.modal=title;
+  modalRoot.innerHTML=`<div class="modal-backdrop" data-action="backdrop"><section class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+    <div class="modal-head"><h2 style="font-size:23px">${esc(title)}</h2><button class="icon-btn" data-action="close" aria-label="Close">${icon('close',18)}</button></div>${content}</section></div>`;
+  modalRoot.querySelector('input:not([type=checkbox]), select, textarea, button')?.focus();
+}
+function preferences() {
+  const options=(values,chosen)=>values.map(([v,l])=>`<option value="${v}" ${v===chosen?'selected':''}>${esc(l)}</option>`).join('');
+  modal(L('Preferences'),`<form data-form="preferences">
+    <div class="field"><label for="pref-language">${L('Language')}</label><select id="pref-language" name="language">${options([['en','English'],['hi','हिन्दी'],['hinglish','Hinglish']],profile.language)}</select></div>
+    <div class="field"><label for="pref-age">${L('Age band')}</label><select id="pref-age" name="age">${options([['13-15','13–15'],['16-18','16–18'],['19+','19+']],profile.age)}</select></div>
+    <div class="field"><label for="pref-level">${L('Learning level')}</label><select id="pref-level" name="level">${options(['beginner','intermediate','advanced'].map(v=>[v,L(v[0].toUpperCase()+v.slice(1))]),profile.level)}</select></div>
+    ${window.CAREERTRAIL_STANDALONE?'<div class="notice">Offline preview · AI processing requires the server version.</div>':`<label class="check-line"><input type="checkbox" name="aiConsent" ${profile.aiConsent?'checked':''}> ${L('Allow AI processing')}</label>`}
+    <p class="muted" style="margin:9px 0 14px">When configured, the AI provider receives your guide questions, practice responses, selected career, age band, level and recent guide messages. Avoid sharing personal details. You can turn this off anytime.</p>
+    <button class="btn primary" type="submit">${L('Save preferences')}</button></form>`);
+}
+async function passModal() {
+  if(!config.paymentsEnabled || profile.paid) {
+    modal(L('Learning pass'),`<div class="notice good">${profile.paid?'Full access is active on this learner profile.':'Demo access is open. No payment is collected.'}</div>
+      <p class="muted" style="margin-top:12px">The owner can enable the ₹20 per learner pass from the admin panel.</p>`);
+    return;
+  }
+  const status=await api('payment-status',{});
+  modal(L('Unlock full path'),`<h3>₹20 / learner</h3><p class="muted" style="margin:8px 0 14px">The first lesson and five guide messages are free. Pay once using the owner’s payment link, then submit your reference for manual approval.</p>
+    ${status.request?.status==='pending'?'<div class="notice warm">Your request is pending owner approval.</div>':`
+    <a class="btn primary" href="${esc(config.paymentUrl)}" target="_blank" rel="noopener noreferrer">Open payment link ${icon('arrow',16)}</a>
+    <form data-form="payment"><div class="field"><label for="reference">${L('Payment reference')}</label><input id="reference" name="reference" minlength="4" maxlength="80" required></div>
+    <button class="btn ghost" type="submit">${L('Request access')}</button></form>`}
+    <p class="muted" style="margin-top:12px">Learner ID: ${esc(profile.id)}. If you are under 18, ask a parent or guardian before paying.</p>`);
+}
+function customModal() {
+  if(!config.aiAvailable || !profile.aiConsent) {
+    modal(L('Custom roadmap'),`<p class="muted">Custom roadmaps use the optional AI service. The owner must configure an API key and you must allow AI processing in preferences.</p>
+      <button class="btn primary" data-action="preferences" style="margin-top:14px">Open preferences</button>`);return;
+  }
+  if(config.paymentsEnabled && !profile.paid){passModal().catch(e=>notify(e.message));return;}
+  modal(L('Custom roadmap'),`<form data-form="custom"><div class="field"><label for="custom-title">${L('Career name')}</label>
+    <input id="custom-title" name="title" minlength="3" maxlength="70" required placeholder="e.g. Marine geologist"></div>
+    <p class="muted">AI will generate an introductory route. Verify entry requirements with local institutions.</p>
+    <button class="btn primary" style="margin-top:12px" type="submit">${L('Create roadmap')}</button></form>`);
+}
+async function loadAdmin() {
+  try {ui.admin=await api('admin/state');}
+  catch(e){if(e.status===401)ui.admin=null;else throw e;}
+}
+async function navigate(page, push=true) {
+  if(!Object.hasOwn(titles,page))page='overview';
+  ui.page=page;ui.mobile=false;closeModal();
+  if(page==='studio') {
+    const c=current(), next=c?[0,1,2].find(i=>!done(c).includes(i)):0;
+    ui.stage=next??2;
+    if(paidLock(ui.stage))ui.stage=0;
+  }
+  if(page==='admin' && !window.CAREERTRAIL_STANDALONE)await loadAdmin();
+  if(push && location.hash!=='#'+page)history.pushState({},'','#'+page);
+  render();window.scrollTo({top:0,behavior:'instant'});
+}
+async function chooseCareer(id, page='roadmap') {
+  if(!allCareers().some(c=>c.id===id))throw new Error('Choose a career first.');
+  await update('select',{career:id});
+  await navigate(page);
+}
+async function action(el) {
+  const a=el.dataset.action, id=el.dataset.id, s=Number(el.dataset.stage);
+  if(a==='nav')return navigate(el.dataset.page);
+  if(a==='menu'){ui.mobile=!ui.mobile;document.querySelector('.sidebar')?.classList.toggle('open',ui.mobile);document.querySelector('.mobile-overlay')?.classList.toggle('open',ui.mobile);return;}
+  if(a==='explore'){document.querySelector('#career-explore')?.scrollIntoView({behavior:'smooth'});return;}
+  if(a==='filter'){ui.filter=el.dataset.filter;render();return;}
+  if(a==='select')return chooseCareer(id);
+  if(a==='lesson') {
+    if(!stageOpen(s)){notify('Complete the previous lesson first.');return;}
+    if(paidLock(s))return passModal();
+    ui.stage=s;ui.page='studio';ui.mobile=false;closeModal();
+    if(location.hash!=='#studio')history.pushState({},'','#studio');
+    render();window.scrollTo({top:0,behavior:'instant'});return;
+  }
+  if(a==='locked'){notify('Complete the previous lesson first.');return;}
+  if(a==='preferences'){preferences();return;}
+  if(a==='pass')return passModal();
+  if(a==='custom'){customModal();return;}
+  if(a==='close'){closeModal();return;}
+  if(a==='backdrop'){if(el===document.elementFromPoint?.(0,0))closeModal();return;}
+  if(a==='quiz-start'){ui.quiz={index:0,answers:[]};render();return;}
+  if(a==='edit-fit'){ui.editFit=true;render();return;}
+  if(a==='quiz-answer'){ui.quiz.answers[ui.quiz.index]=Number(el.dataset.index);render();return;}
+  if(a==='quiz-next'){
+    if(ui.quiz.index===aptitude.length-1){
+      await update('aptitude',{answers:ui.quiz.answers});ui.quiz=null;
+    } else ui.quiz.index++;
+    render();return;
+  }
+  if(a==='suggest'){const input=document.querySelector('[data-form=chat] input');if(input){input.value=el.dataset.text;input.focus();}return;}
+  if(a==='next-lesson'){closeModal();return action({dataset:{action:'lesson',stage:el.dataset.stage}});}
+  if(a==='admin-logout'){await api('admin/logout',{});ui.admin=null;render();return;}
+  if(a==='approve'){
+    modal('Confirm payment approval',`<p class="muted">Check that the ₹20 payment matches this reference in your payment account before granting access.</p>
+      <button class="btn primary" style="margin-top:15px" data-action="confirm-approve" data-id="${esc(id)}">Confirm and approve</button>`);return;
+  }
+  if(a==='confirm-approve'){await api('admin/approve',{id});closeModal();await loadAdmin();render();notify('Access approved.');}
+}
+document.addEventListener('click',e=>{
+  if(e.target.classList.contains('modal-backdrop')){closeModal();return;}
+  const el=e.target.closest('[data-action]');
+  if(!el || el.dataset.action==='backdrop')return;
+  e.preventDefault();action(el).catch(err=>notify(err.message));
+});
+document.addEventListener('input',e=>{
+  if(e.target.matches('[data-search]')){
+    ui.search=e.target.value;
+    const grid=document.querySelector('#career-grid');if(grid)grid.innerHTML=gridHTML();
+  }
+});
+document.addEventListener('change',e=>{
+  if(e.target.dataset.change==='language') {
+    update('preferences',{language:e.target.value}).then(()=>render()).catch(err=>notify(err.message));
+  }
+  if(e.target.dataset.change==='career' && e.target.value)chooseCareer(e.target.value,'guide').catch(err=>notify(err.message));
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape' && ui.modal)closeModal();});
+document.addEventListener('submit',async e=>{
+  const form=e.target.closest('[data-form]');if(!form)return;
+  e.preventDefault();
+  const submit=form.querySelector('[type=submit]'), data=Object.fromEntries(new FormData(form));
+  if(submit?.disabled)return;
+  if(submit)submit.disabled=true;
+  try {
+    const kind=form.dataset.form;
+    if(kind==='preferences'){
+      await update('preferences',{...data,aiConsent:data.aiConsent==='on'});closeModal();render();notify('Preferences saved.');
+    } else if(kind==='fit'){
+      await update('fit',{interest:data.interest,activity:Number(data.activity),study:data.study});ui.editFit=false;render();
+    } else if(kind==='lesson'){
+      const c=current(), s=ui.stage;
+      const result=await update('complete',{career:c.id,stage:s,answer:Number(data.answer),response:data.response});
+      render();
+      modal(L('Lesson complete'),`<div class="notice good">${esc(result.feedback)}</div>
+      <p class="muted" style="margin:12px 0">Feedback is for learning and self-review. It does not certify mastery.</p>
+        <div class="actions">${s<2?`<button class="btn primary" data-action="${paidLock(s+1)?'pass':'next-lesson'}" data-stage="${s+1}">${paidLock(s+1)?L('Unlock full path'):L('Continue learning')} ${icon('arrow',16)}</button>`:''}
+        <button class="btn ghost" data-action="close">${L('Close')}</button></div>`);
+    } else if(kind==='chat'){
+      if(ui.busy)return;ui.busy=true;
+      await update('chat',{career:current().id,message:data.message});render();
+      document.querySelector('#chat-log')?.scrollTo(0,999999);
+    } else if(kind==='admin-login'){
+      await api('admin/login',{password:data.password});await loadAdmin();render();notify('Signed in.');
+    } else if(kind==='admin-settings'){
+      await api('admin/settings',{paymentUrl:data.paymentUrl,paymentsEnabled:data.paymentsEnabled==='on'});
+      config={...config,...(await api('bootstrap')).config};await loadAdmin();render();notify('Access settings saved.');
+    } else if(kind==='payment'){
+      await api('payment-request',{reference:data.reference});closeModal();notify('Payment request sent for review.');
+    } else if(kind==='custom'){
+      await update('custom',{title:data.title});closeModal();await navigate('roadmap');notify('Custom roadmap created.');
+    }
+  } catch(err) {
+    notify(err.message);
+    if(err.status===403 && ['chat','custom'].includes(form.dataset.form))passModal().catch(e=>notify(e.message));
+  } finally {ui.busy=false;if(submit)submit.disabled=false;}
+});
+window.addEventListener('popstate',()=>navigate(location.hash.slice(1),false).catch(e=>notify(e.message)));
+async function init() {
+  try {
+    const data=await api('bootstrap');profile=data.profile;config=data.config;
+    await navigate(Object.hasOwn(titles,location.hash.slice(1))?location.hash.slice(1):'overview',false);
+  } catch(err){app.innerHTML=`<div class="loading"><h2>Could not open CareerTrail</h2><p>${esc(err.message)}</p><button class="btn primary" onclick="location.reload()">Retry</button></div>`;}
+}
+init();
+
+Object.assign(exports,{});
+},
+"lib/examples.mjs":(exports,load)=>{
+// Small, original worked examples for the animated lessons.
+const examples = [
+ ['Put Monday’s 12 sales and Tuesday’s 18 sales in two rows.','Change a blank sales cell to “missing” before comparing totals.','A bar chart with heights 12 and 18 makes Tuesday’s higher count visible.'],
+ ['Store the number 7 in a variable called score.','A function named double can return 2 times its input.','A calculator test can check that 2 plus 3 gives 5.'],
+ ['A book sorter can learn from examples labeled fiction and nonfiction.','Page count and word frequency could be input features.','Keep some labeled books unseen until the model is evaluated.'],
+ ['Ask a reader how they currently borrow a library book.','Draw boxes for search, book details and checkout.','Let a reader try a paper version of the checkout flow.'],
+ ['Place a large event title above smaller date details.','Use a larger heading and generous line spacing on a poster.','Dark text on a pale background is usually easier to read.'],
+ ['Place a reading area away from the busiest entrance.','At 1:100 scale, one centimeter on paper represents one meter.','A small floor plan must still allow a clear accessible route.'],
+ ['A shop owner needs to see whether an order has shipped.','Draw steps from order received to order delivered.','Compare a two-day delivery target with the current three-day average.'],
+ ['A business’s cash and equipment are examples of assets.','An unpaid supplier invoice is a liability.','If assets are 100 and liabilities are 40, equity is 60.'],
+ ['Ask students which stationery items they buy most often.','A shop can position itself around affordable reusable notebooks.','Count orders after a campaign to compare with its goal.'],
+ ['Choosing a park over a library means giving up the library’s benefit.','If demand rises while supply stays fixed, the price may rise.','Compare inflation readings from two periods using the same measure.'],
+ ['A diagram can show the heart’s position relative to the lungs.','A textbook can explain how breathing changes air movement.','A larger well-designed study may provide stronger evidence than one anecdote.'],
+ ['Use plain language when explaining a fictional care plan.','A biology diagram can connect breathing with oxygen transport.','A fictional handover can record the time of an observation.'],
+ ['Remembering a word list involves memory and attention.','Compare recall in two fictional groups using the same word list.','Explain a study to participants and let them choose whether to join.'],
+ ['A leaf contains many cells that carry out different roles.','A family tree can illustrate how a trait is inherited.','A pond ecosystem links plants, animals, water and sunlight.'],
+ ['A ball moving from position 0 to 3 meters changes its position.','A rolling ball transfers some energy to heat through friction.','A reading of 5.0 cm has a limit set by the measuring tool.'],
+ ['A pond includes living organisms and the water around them.','Observe several sample locations to compare a larger area.','Compare fictional particulate readings taken at the same time.'],
+ ['A loaded cart needs a push to change its motion.','A bridge transfers its load through its supports.','Steel and timber have different strength and durability properties.'],
+ ['A small gear can turn a larger connected gear.','A warm object can transfer heat to cooler surroundings.','Compare aluminum and steel for a part’s mass and strength needs.'],
+ ['A potential difference of 3 volts can be labeled across a cell.','A current of 1 ampere means one coulomb passes each second.','For a fixed voltage, higher resistance gives lower current in a simple resistor.'],
+ ['A distance sensor can report how close a simulated robot is to a wall.','A motor can turn a control signal into wheel motion.','A robot can compare its measured position with a target and adjust.'],
+ ['A learner should be able to name three shapes by the end of a lesson.','Plan a short demonstration followed by an example for learners.','Ask learners to identify shapes to check the objective.'],
+ ['A beginner lesson can start by checking what learners already know.','Draw three frames showing the start, explanation and practice.','A quick question during a lesson reveals what needs another example.'],
+ ['A town’s new bus route may matter to many residents.','Ask an interviewee for an example and the date it happened.','Check a quoted number against the original public report.'],
+ ['Match the position of a person across two adjacent shots.','Shorter shots can make a sequence feel faster.','Lower background music when a speaker needs to be heard.'],
+ ['Mark a ball’s highest and lowest positions as keyframes.','A move lasting one second uses 24 frames at 24 frames per second.','Closer positions near the top of a bounce suggest slower motion.'],
+ ['A fictional dispute can be organized into facts and relevant rules.','Identify the issue and reasoning in a classroom case summary.','Check the jurisdiction and date of an official source.'],
+ ['A long bus wait is a public issue affecting commuters.','List riders, operators and residents affected by a route change.','Compare average wait times against a transport proposal’s goal.'],
+ ['A map can distinguish housing, shops and parks.','Compare walking and bus routes between homes and a school.','Attach a location to each fictional public park record.'],
+ ['A classroom diagram can use a standard symbol for a cell.','Write volts for voltage and amperes for current.','Trace component connections on a printed diagram.'],
+ ['A classroom engine diagram shows energy becoming motion.','Compare the position of two parts in a labeled drawing.','A fictional service record can note an observation and date.'],
+ ['Measure ingredients and arrange utensils before cooking.','A pan transfers heat to food by conduction.','For six servings instead of two, multiply each quantity by three.'],
+ ['A shop with 40 notebooks has an inventory of 40.','An order placed Monday and delivered Thursday has a three-day lead time.','Use past weekly sales to estimate next week’s demand.'],
+ ['A cell membrane separates a cell from its surroundings.','Proteins and carbohydrates are two groups of biomolecules.','A comparison group helps interpret the outcome of a study.'],
+ ['A beginner guide should use examples its readers recognize.','Arrange an article into an introduction, examples and conclusion.','Read a draft again and remove sentences that repeat an idea.'],
+ ['Two soils may differ in texture and water retention.','A crop cycle can be recorded from sowing to harvest.','Record the same observations in two fictional fields for comparison.'],
+ ['Break a basic movement into a few simple practice steps.','A session plan can include a warm-up, practice and rest.','Give feedback about a specific action that the learner can adjust.']
+];
+const workedExample=(career,stage)=>examples[career.index]?.[stage] || career.project;
+const hindiExamples = [
+ ['सोमवार की 12 और मंगलवार की 18 बिक्री दो पंक्तियों में रखें।','तुलना से पहले खाली सेल को गायब डेटा के रूप में चिह्नित करें।','12 और 18 ऊँचाई वाले बार चार्ट में अंतर साफ दिखता है।'],
+ ['score नाम के वेरिएबल में 7 रखें।','double नाम का फंक्शन इनपुट का दोगुना दे सकता है।','कैलकुलेटर में जाँचें कि 2 और 3 का योग 5 है।'],
+ ['किताबों का मॉडल कथा और गैर-कथा के उदाहरणों से सीख सकता है।','पन्नों की संख्या और शब्दों की आवृत्ति फीचर हो सकते हैं।','मूल्यांकन के लिए कुछ किताबें प्रशिक्षण से अलग रखें।'],
+ ['पाठक से पूछें कि वह अभी लाइब्रेरी से किताब कैसे लेता है।','खोज, किताब का विवरण और चेकआउट के बॉक्स बनाएँ।','पाठक से कागज पर बनी प्रक्रिया आजमाने को कहें।'],
+ ['कार्यक्रम का बड़ा शीर्षक तारीख के ऊपर रखें।','पोस्टर में बड़ा शीर्षक और पंक्तियों के बीच पर्याप्त दूरी रखें।','हल्के रंग की पृष्ठभूमि पर गहरा पाठ आसानी से पढ़ा जाता है।'],
+ ['पढ़ने की जगह को व्यस्त प्रवेश से दूर रखें।','1:100 स्केल में कागज का एक सेंटीमीटर एक मीटर दर्शाता है।','छोटे नक्शे में भी साफ और सुलभ रास्ता होना चाहिए।'],
+ ['दुकानदार जानना चाहता है कि ऑर्डर भेजा गया या नहीं।','ऑर्डर मिलने से डिलीवरी तक के चरण बनाएँ।','दो दिन के लक्ष्य की तुलना तीन दिन के औसत से करें।'],
+ ['नकदी और उपकरण व्यवसाय की संपत्ति हैं।','आपूर्तिकर्ता का बिना चुकाया बिल देनदारी है।','संपत्ति 100 और देनदारी 40 हो तो इक्विटी 60 है।'],
+ ['विद्यार्थियों से पूछें कि वे कौन सी स्टेशनरी ज्यादा खरीदते हैं।','दुकान सस्ती दोबारा उपयोग होने वाली कॉपियों पर ध्यान दे सकती है।','अभियान के बाद ऑर्डर गिनकर लक्ष्य से तुलना करें।'],
+ ['लाइब्रेरी की जगह पार्क चुनने पर लाइब्रेरी का लाभ छूट जाता है।','आपूर्ति स्थिर हो और माँग बढ़े तो कीमत बढ़ सकती है।','दो समय की महँगाई को एक ही माप से तुलना करें।'],
+ ['चित्र में फेफड़ों के संबंध में हृदय का स्थान दिखाएँ।','पुस्तक से समझें कि साँस लेने पर हवा कैसे चलती है।','अच्छे ढंग से किया गया बड़ा अध्ययन एक अनुभव से मजबूत साक्ष्य दे सकता है।'],
+ ['काल्पनिक देखभाल योजना को सरल भाषा में समझाएँ।','जीव विज्ञान का चित्र साँस को ऑक्सीजन परिवहन से जोड़ता है।','काल्पनिक हस्तांतरण में अवलोकन का समय दर्ज करें।'],
+ ['शब्दों की सूची याद करने में स्मृति और ध्यान दोनों लगते हैं।','एक ही सूची से दो काल्पनिक समूहों की याददाश्त तुलना करें।','अध्ययन समझाकर भाग लेने का निर्णय व्यक्ति पर छोड़ें।'],
+ ['पत्ती में कई प्रकार के काम करने वाली कोशिकाएँ होती हैं।','परिवार का पेड़ किसी गुण की विरासत दिखा सकता है।','तालाब में पौधे, जीव, पानी और धूप जुड़े होते हैं।'],
+ ['गेंद का 0 से 3 मीटर तक जाना स्थान में बदलाव है।','घर्षण से लुढ़कती गेंद की कुछ ऊर्जा गर्मी में बदलती है।','5.0 सेंटीमीटर की रीडिंग की सीमा मापने के उपकरण पर निर्भर है।'],
+ ['तालाब में जीव और उनके आसपास का पानी शामिल हैं।','बड़े क्षेत्र की तुलना के लिए कई जगहों का अवलोकन लें।','एक ही समय के काल्पनिक कण स्तरों की तुलना करें।'],
+ ['भरी गाड़ी की गति बदलने के लिए धक्का चाहिए।','पुल अपना भार सहारों तक पहुँचाता है।','स्टील और लकड़ी की मजबूती तथा टिकाऊपन अलग होते हैं।'],
+ ['छोटा गियर जुड़े बड़े गियर को घुमा सकता है।','गर्म वस्तु ठंडे वातावरण को गर्मी दे सकती है।','किसी हिस्से के वजन और मजबूती के लिए एल्युमिनियम और स्टील तुलना करें।'],
+ ['सेल के दोनों सिरों पर 3 वोल्ट का अंतर दिखाएँ।','1 एम्पियर का मतलब हर सेकंड 1 कूलॉम आवेश गुजरना है।','स्थिर वोल्टेज पर ज्यादा प्रतिरोध से सरल प्रतिरोधक में धारा कम होती है।'],
+ ['दूरी का सेंसर सिमुलेटेड रोबोट को दीवार की दूरी बता सकता है।','मोटर नियंत्रण संकेत को पहिए की गति में बदलती है।','रोबोट मापी गई स्थिति को लक्ष्य से मिलाकर बदल सकता है।'],
+ ['पाठ के अंत तक विद्यार्थी तीन आकृतियों के नाम बता सके।','छोटे प्रदर्शन के बाद विद्यार्थियों को उदाहरण दें।','उद्देश्य जाँचने के लिए विद्यार्थियों से आकृतियाँ पहचानने को कहें।'],
+ ['शुरुआती पाठ से पहले विद्यार्थियों का मौजूदा ज्ञान जाँचें।','शुरुआत, व्याख्या और अभ्यास के तीन फ्रेम बनाएँ।','पाठ के दौरान छोटा सवाल बताएगा कि कहाँ और उदाहरण चाहिए।'],
+ ['कस्बे का नया बस मार्ग कई निवासियों के लिए महत्वपूर्ण हो सकता है।','साक्षात्कार में उदाहरण और तारीख पूछें।','उद्धृत संख्या को मूल सार्वजनिक रिपोर्ट से मिलाएँ।'],
+ ['दो लगातार शॉट में व्यक्ति की स्थिति मेल खानी चाहिए।','छोटे शॉट से क्रम तेज महसूस हो सकता है।','संवाद सुनाने के लिए पृष्ठभूमि संगीत धीमा रखें।'],
+ ['गेंद की सबसे ऊँची और नीची स्थिति को कीफ्रेम बनाएँ।','24 फ्रेम प्रति सेकंड पर एक सेकंड की गति में 24 फ्रेम होंगे।','उछाल के शीर्ष पर पास-पास की स्थितियाँ धीमी गति दिखाती हैं।'],
+ ['काल्पनिक विवाद के तथ्य और संबंधित नियम अलग लिखें।','कक्षा के केस में मुद्दा और तर्क पहचानें।','आधिकारिक स्रोत की तारीख और क्षेत्राधिकार जाँचें।'],
+ ['लंबा बस इंतजार यात्रियों को प्रभावित करने वाला सार्वजनिक मुद्दा है।','मार्ग बदलने से प्रभावित यात्री, संचालक और निवासी लिखें।','औसत इंतजार की तुलना प्रस्ताव के लक्ष्य से करें।'],
+ ['नक्शे पर घर, दुकानें और पार्क अलग दिखाएँ।','घर से स्कूल तक पैदल और बस के रास्ते तुलना करें।','हर काल्पनिक पार्क की जानकारी के साथ स्थान जोड़ें।'],
+ ['कक्षा के चित्र में सेल का मानक चिह्न लगाएँ।','वोल्टेज के लिए वोल्ट और धारा के लिए एम्पियर लिखें।','छपे चित्र पर घटकों के संबंध पहचानें।'],
+ ['इंजन के चित्र में ऊर्जा को गति में बदलते देखें।','नामांकित चित्र में दो हिस्सों के स्थान तुलना करें।','काल्पनिक सेवा रिकॉर्ड में तारीख और अवलोकन लिखें।'],
+ ['पकाने से पहले सामग्री नापें और बर्तन रखें।','तवा चालन से भोजन तक गर्मी पहुँचाता है।','दो की जगह छह लोगों के लिए मात्रा को तीन से गुणा करें।'],
+ ['दुकान में 40 कॉपियाँ हैं तो स्टॉक 40 है।','सोमवार से गुरुवार तक डिलीवरी में तीन दिन का लीड टाइम है।','पिछली साप्ताहिक बिक्री से अगले सप्ताह की माँग का अनुमान लगाएँ।'],
+ ['कोशिका झिल्ली कोशिका को आसपास से अलग करती है।','प्रोटीन और कार्बोहाइड्रेट जैव अणुओं के दो समूह हैं।','तुलना समूह अध्ययन के नतीजे समझने में मदद करता है।'],
+ ['शुरुआती पाठ में परिचित उदाहरण इस्तेमाल करें।','लेख में परिचय, उदाहरण और निष्कर्ष का क्रम रखें।','मसौदा दोबारा पढ़कर दोहराए गए वाक्य हटाएँ।'],
+ ['दो मिट्टियों की बनावट और जल धारण अलग हो सकते हैं।','फसल चक्र बुवाई से कटाई तक दर्ज करें।','दो काल्पनिक खेतों में एक जैसे अवलोकन दर्ज करें।'],
+ ['सरल गति को छोटे अभ्यास चरणों में बाँटें।','सत्र में वार्म-अप, अभ्यास और आराम रखें।','ऐसी खास क्रिया बताएँ जिसे विद्यार्थी सुधार सके।']
+];
+const { romanize } = load("lib/languages.mjs");
+const { hinglishRows } = load("lib/hinglish.mjs");
+function localizedExample(career,stage,language) {
+  const topic=career.topics[stage];
+  if(language==='hi' && topic.exampleHi)return topic.exampleHi;
+  if(language==='hinglish' && topic.exampleHinglish)return topic.exampleHinglish;
+  if(language==='hinglish' && hinglishRows[career.index])return hinglishRows[career.index][stage+3];
+  if(language==='en' && topic.example)return topic.example;
+  if(language==='en' || !hindiExamples[career.index]) return workedExample(career,stage);
+  const text=hindiExamples[career.index][stage];
+  return language==='hi'?text:romanize(text);
+}
+
+Object.assign(exports,{workedExample,localizedExample});
+},
+"public/icons.mjs":(exports,load)=>{
+const paths = {
+  overview:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/>',
+  library:'<path d="M3 5.5c4-1.5 7-.5 9 1.5 2-2 5-3 9-1.5v13c-4-1.5-7-.5-9 1.5-2-2-5-3-9-1.5zM12 7v13"/>',
+  roadmap:'<circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 5h9a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h9"/>',
+  studio:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/>',
+  aptitude:'<path d="M9 18h6m-5 3h4M8 14c-2-1.5-3-3.3-3-5.5a7 7 0 0 1 14 0c0 2.2-1 4-3 5.5l-1 2H9z"/>',
+  chat:'<path d="M21 11a8 8 0 0 1-8 8H8l-5 3 1.5-5A8 8 0 1 1 21 11Z"/><path d="M8 11h.01M12 11h.01M16 11h.01" stroke-width="3"/>',
+  admin:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 15h10M10 7v4m4 2v4"/>',
+  sparkle:'<path d="m12 2 2.4 7.1L22 12l-7.6 2.9L12 22l-2.4-7.1L2 12l7.6-2.9z"/>',
+  arrow:'<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  chevron:'<path d="m9 18 6-6-6-6"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="m10 2-.6 2.5-2 .9L5 4 2 7l1.5 2.4-.8 2L1 12l1.7.6.8 2L2 17l3 3 2.4-1.4 2 .9L10 22h4l.6-2.5 2-.9L19 20l3-3-1.5-2.4.8-2L23 12l-1.7-.6-.8-2L22 7l-3-3-2.4 1.4-2-.9L14 2z"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+  cap:'<path d="m2 9 10-5 10 5-10 5zM6 11v6c4 3 8 3 12 0v-6m4-2v7"/>',
+  chart:'<path d="M4 20h17M6 17v-5h3v5m3 0V8h3v9m3 0V4h3v13"/>',
+  design:'<path d="m14 4 6 6-10 10H4v-6zM12 6l6 6M4 20l4-4"/>',
+  health:'<path d="M20 9c0 5-8 11-8 11S4 14 4 9a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3zM8 11h3l1-3 2 6 1-3h3"/>',
+  code:'<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/>',
+  business:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18m-11 0v2h4v-2"/>',
+  science:'<path d="M9 3h6m-5 0v7L4 19a1.5 1.5 0 0 0 1.5 2h13a1.5 1.5 0 0 0 1.5-2l-6-9V3M7 15h10"/>',
+  engineering:'<path d="m3 19 7-14 3 6 2-4 6 12zM7 19l3-6 3 6"/>',
+  creative:'<path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1-3.7 2 2 0 0 1 1-3.7h2c2 0 3-2 3-4 0-4-4-6.6-9-6.6z"/><circle cx="7" cy="10" r="1"/><circle cx="11" cy="6.5" r="1"/><circle cx="16" cy="7.5" r="1"/>',
+  public:'<path d="m2 9 10-6 10 6zM5 11v7m5-7v7m4-7v7m5-7v7M3 21h18"/>',
+  trades:'<path d="m14 5 5-2-2 5 3 3 2-5a6 6 0 0 1-8 8l-7 7-4-4 7-7a6 6 0 0 1 4-5z"/>',
+  check:'<path d="m4 12 5 5L20 6"/>',
+  lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',
+  play:'<path d="m8 4 12 8-12 8z"/>',
+  pause:'<path d="M8 5v14m8-14v14"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+  volume:'<path d="M3 9h4l5-4v14l-5-4H3zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',
+  send:'<path d="m3 3 19 9-19 9 4-9zM7 12h15"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>'
+};
+function icon(name,size=20) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.sparkle}</svg>`;
+}
+const categoryIcon = {Technology:'code',Design:'design',Business:'business',Health:'health',Science:'science',Engineering:'engineering',Education:'cap',Creative:'creative','Public service':'public',Trades:'trades'};
+
+Object.assign(exports,{icon,categoryIcon});
+},
+"public/labels.mjs":(exports,load)=>{
+const { romanize } = load("lib/languages.mjs");
+const labels = {
+ 'Follow the theory, check your understanding, then put it into practice.':'पहले सिद्धांत पढ़ें, अपनी समझ जाँचें और फिर अभ्यास करें।',
+ 'Select a career from the library to build your learning path.':'अपना सीखने का रास्ता बनाने के लिए लाइब्रेरी से करियर चुनें।',
+ 'Ask about a career, its study route or the concepts in your roadmap.':'करियर, पढ़ाई के रास्ते या रोडमैप के विचारों पर सवाल पूछें।',
+ 'How the guide helps':'मार्गदर्शक कैसे मदद करता है','Lesson library guide':'पाठ लाइब्रेरी मार्गदर्शक',
+ 'AI tutor connected':'एआई ट्यूटर जुड़ा है','Choose a career to start the conversation.':'बातचीत के लिए करियर चुनें।',
+ 'Where should I start?':'मुझे कहाँ से शुरू करना चाहिए?','Which degree should I explore?':'मुझे कौन सी डिग्री देखनी चाहिए?',
+ 'How can I improve?':'मैं कैसे सुधार कर सकता हूँ?','Lesson transcript':'पाठ का लिखित रूप',
+ 'This is a learning exercise, not a standardized IQ test or a measure of your potential.':'यह सीखने का अभ्यास है। इससे IQ या आपकी पूरी क्षमता नहीं मापी जा सकती।',
+ '8 short questions':'8 छोटे सवाल','Explore how you approach a few different kinds of questions.':'अलग तरह के सवालों को हल करने का अपना तरीका समझें।',
+ 'Overview':'मुख्य पृष्ठ','Career library':'करियर लाइब्रेरी','My roadmap':'मेरा रोडमैप','Learning studio':'लर्निंग स्टूडियो',
+ 'Aptitude check':'क्षमता अभ्यास','AI guide':'एआई मार्गदर्शक','Admin panel':'एडमिन पैनल','Workspace':'वर्कस्पेस',
+ 'Learner':'शिक्षार्थी','Preferences':'पसंद','Explore careers':'करियर खोजें','Check my strengths':'अपनी ताकत जाँचें',
+ 'Your career workspace':'आपका करियर वर्कस्पेस','Find your path.':'अपना रास्ता खोजें।',
+ 'Explore careers, learn the fundamentals and build skills at your own pace.':'करियर खोजें, बुनियादी बातें सीखें और अपनी गति से कौशल बनाएँ।',
+ 'Explore career paths':'करियर के रास्ते खोजें','Choose a field to see its study route and learning roadmap.':'पढ़ाई का रास्ता और रोडमैप देखने के लिए क्षेत्र चुनें।',
+ 'Search careers':'करियर खोजें','All fields':'सभी क्षेत्र','View path':'रास्ता देखें','View all careers':'सभी करियर देखें',
+ 'Study route':'पढ़ाई का रास्ता','Start learning':'सीखना शुरू करें','Continue learning':'सीखना जारी रखें',
+ 'Your learning path':'आपका सीखने का रास्ता','Choose a career first':'पहले एक करियर चुनें',
+ 'Theory':'सिद्धांत','Practice':'अभ्यास','Knowledge check':'ज्ञान जाँच','Animated lesson':'एनिमेटेड पाठ',
+ 'Complete lesson':'पाठ पूरा करें','Lesson complete':'पाठ पूरा हुआ','Your response':'आपका उत्तर',
+ 'Write your response':'अपना उत्तर लिखें','Select one answer':'एक उत्तर चुनें','Completed':'पूरा हुआ','Locked':'बंद',
+ 'Learning progress':'सीखने की प्रगति','Career roadmap':'करियर रोडमैप','Final project':'अंतिम प्रोजेक्ट',
+ 'Aptitude & reasoning check':'क्षमता और तर्क अभ्यास','Start check':'अभ्यास शुरू करें','Next question':'अगला सवाल',
+ 'See results':'नतीजे देखें','Try again':'फिर कोशिश करें','Your results':'आपके नतीजे','Question':'सवाल',
+ 'Ask your guide':'अपने मार्गदर्शक से पूछें','Send':'भेजें','Choose a career':'करियर चुनें',
+ 'Save preferences':'पसंद सहेजें','Language':'भाषा','Age band':'आयु समूह','Learning level':'सीखने का स्तर',
+ 'Beginner':'शुरुआती','Intermediate':'मध्यम','Advanced':'उन्नत','Close':'बंद करें','Unlock full path':'पूरा रास्ता खोलें',
+ 'Learning pass':'लर्निंग पास','Payment reference':'भुगतान संदर्भ','Request access':'पहुँच का अनुरोध करें',
+ 'No career selected':'कोई करियर नहीं चुना','Back to library':'लाइब्रेरी पर जाएँ','Your guide':'आपका मार्गदर्शक',
+ 'Study in order':'क्रम से सीखें','Open lesson':'पाठ खोलें','Review lesson':'पाठ दोहराएँ',
+ 'Technology':'तकनीक','Design':'डिजाइन','Business':'व्यवसाय','Health':'स्वास्थ्य','Science':'विज्ञान',
+ 'Engineering':'इंजीनियरिंग','Education':'शिक्षा','Creative':'रचनात्मक','Public service':'जन सेवा','Trades':'व्यावसायिक कौशल',
+ 'Custom roadmap':'अपना रोडमैप','Create roadmap':'रोडमैप बनाएँ','Career name':'करियर का नाम',
+ 'Lesson':'पाठ','Results':'नतीजे','Play':'चलाएँ','Pause':'रोकें','Voice off':'आवाज बंद','Voice on':'आवाज चालू',
+ 'Video':'वीडियो','Save':'सहेजें','Start':'शुरू करें','Continue':'जारी रखें','Free preview':'मुफ्त झलक',
+ 'Reasoning practice':'तर्क अभ्यास','Strengths to explore':'ताकत के क्षेत्र','Areas to practice':'अभ्यास के क्षेत्र',
+ 'Allow AI processing':'एआई प्रोसेसिंग की अनुमति दें','Cancel':'रद्द करें',
+ 'Idea':'विचार','Example':'उदाहरण','Try':'अभ्यास',
+ 'Career finder':'करियर खोजक','Which field interests you most?':'आपको कौन सा क्षेत्र सबसे अधिक पसंद है?',
+ 'What do you enjoy doing?':'आपको क्या करना पसंद है?','Which study route would you explore?':'आप कौन सा पढ़ाई का रास्ता देखना चाहेंगे?',
+ 'Show career ideas':'करियर के सुझाव देखें','Edit answers':'उत्तर बदलें',
+ 'Explore ideas based on your interests and preferred way of learning.':'अपनी रुचियों और पढ़ाई की पसंद के आधार पर विकल्प देखें।',
+ 'These ideas match your stated interests and study preferences. Explore the routes and decide what feels right for you.':'ये सुझाव आपकी बताई रुचियों और पढ़ाई की पसंद पर आधारित हैं। रास्ते देखकर खुद निर्णय लें।',
+ 'Build or solve problems':'बनाना या समस्याएँ हल करना','Create or communicate ideas':'विचार बनाना या साझा करना',
+ 'Work with people':'लोगों के साथ काम करना','Analyze evidence or numbers':'साक्ष्य या संख्याओं का विश्लेषण',
+ 'Plan systems or services':'सिस्टम या सेवाओं की योजना',
+ 'Keep study options open':'सभी पढ़ाई के विकल्प खुले रखें','Explore degree routes':'डिग्री के रास्ते देखें',
+ 'Explore portfolio or training routes':'पोर्टफोलियो या प्रशिक्षण के रास्ते देखें',
+ 'Matches your selected field':'आपके चुने क्षेत्र से मेल','Related to your preferred activity':'आपकी पसंदीदा गतिविधि से जुड़ा',
+ 'Includes a degree route':'डिग्री का रास्ता शामिल','Includes a skills or training route':'कौशल या प्रशिक्षण का रास्ता शामिल'
+};
+const roman = {
+ 'Follow the theory, check your understanding, then put it into practice.':'Pehle theory padho, understanding check karo, phir practice karo.',
+ 'Select a career from the library to build your learning path.':'Learning path ke liye library se career chuno.',
+ 'Ask about a career, its study route or the concepts in your roadmap.':'Career, study route ya roadmap ke concepts par sawaal poochho.',
+ 'How the guide helps':'Guide kaise help karta hai','Lesson library guide':'Lesson library guide',
+ 'AI tutor connected':'AI tutor connected','Choose a career to start the conversation.':'Conversation shuru karne ke liye career chuno.',
+ 'Where should I start?':'Main kahan se shuru karun?','Which degree should I explore?':'Kaunsi degree explore karun?',
+ 'How can I improve?':'Main kaise improve karun?','Lesson transcript':'Lesson ka text',
+ 'This is a learning exercise, not a standardized IQ test or a measure of your potential.':'Yeh learning exercise hai. Isse IQ ya aapki poori potential measure nahi hoti.',
+ '8 short questions':'8 chhote sawaal','Explore how you approach a few different kinds of questions.':'Alag tarah ke sawaal solve karne ka apna tareeka samjho.',
+ 'Overview':'Overview','Career library':'Career library','My roadmap':'Mera roadmap','Learning studio':'Learning studio',
+ 'Aptitude check':'Aptitude check','AI guide':'AI guide','Admin panel':'Admin panel','Learner':'Learner',
+ 'Explore careers':'Careers explore karo','Check my strengths':'Meri strengths check karo',
+ 'Your career workspace':'Aapka career workspace','Find your path.':'Apna path dhoondo.',
+ 'Explore careers, learn the fundamentals and build skills at your own pace.':'Careers explore karo, basics seekho aur apni pace par skills banao.',
+ 'Explore career paths':'Career paths explore karo','Choose a field to see its study route and learning roadmap.':'Study route aur roadmap dekhne ke liye ek field chuno.',
+ 'Search careers':'Careers search karo','All fields':'Sabhi fields','View path':'Path dekho','View all careers':'Sab careers dekho',
+ 'Start learning':'Seekhna shuru karo','Continue learning':'Seekhna jaari rakho','Choose a career first':'Pehle career chuno',
+ 'Theory':'Theory','Practice':'Practice','Knowledge check':'Knowledge check','Animated lesson':'Animated lesson',
+ 'Complete lesson':'Lesson complete karo','Your response':'Aapka jawab','Write your response':'Apna jawab likho',
+ 'Select one answer':'Ek jawab chuno','Learning progress':'Learning progress','Career roadmap':'Career roadmap',
+ 'Final project':'Final project','Aptitude & reasoning check':'Aptitude aur reasoning check','Start check':'Check shuru karo',
+ 'Next question':'Agla sawaal','See results':'Results dekho','Try again':'Phir try karo','Your results':'Aapke results',
+ 'Ask your guide':'Guide se poochho','Send':'Bhejo','Choose a career':'Career chuno','Save preferences':'Preferences save karo',
+ 'Language':'Language','Age band':'Age group','Learning level':'Learning level','Beginner':'Beginner','Intermediate':'Intermediate',
+ 'Advanced':'Advanced','Close':'Band karo','Unlock full path':'Full path unlock karo','Learning pass':'Learning pass',
+ 'Request access':'Access request bhejo','Choose a career first':'Pehle career chuno','Back to library':'Library par jao',
+ 'Study in order':'Order mein seekho','Open lesson':'Lesson kholo','Review lesson':'Lesson dobara dekho',
+ 'Custom roadmap':'Apna roadmap','Create roadmap':'Roadmap banao','Career name':'Career ka naam','Allow AI processing':'AI processing allow karo',
+ 'Technology':'Technology','Design':'Design','Business':'Business','Health':'Health','Science':'Science',
+ 'Engineering':'Engineering','Education':'Education','Creative':'Creative','Public service':'Public service','Trades':'Trades',
+ 'Play':'Play','Pause':'Pause','Voice off':'Voice off','Voice on':'Voice on','Video':'Video','Idea':'Idea','Example':'Example','Try':'Try',
+ 'Career finder':'Career finder','Which field interests you most?':'Kaunsi field sabse zyada pasand hai?',
+ 'What do you enjoy doing?':'Aapko kya karna pasand hai?','Which study route would you explore?':'Kaunsa study route explore karna hai?',
+ 'Show career ideas':'Career ideas dekho','Edit answers':'Answers badlo',
+ 'Explore ideas based on your interests and preferred way of learning.':'Apni interests aur study preference ke hisaab se options dekho.',
+ 'These ideas match your stated interests and study preferences. Explore the routes and decide what feels right for you.':'Ye ideas aapki choices se match hote hain. Routes dekho aur khud decide karo.',
+ 'Build or solve problems':'Kuch banana ya problems solve karna','Create or communicate ideas':'Ideas banana ya share karna',
+ 'Work with people':'Logon ke saath kaam karna','Analyze evidence or numbers':'Evidence ya numbers analyze karna',
+ 'Plan systems or services':'Systems ya services plan karna','Keep study options open':'Study options open rakho',
+ 'Explore degree routes':'Degree routes dekho','Explore portfolio or training routes':'Portfolio ya training routes dekho',
+ 'Matches your selected field':'Aapki selected field se match','Related to your preferred activity':'Aapki activity se related',
+ 'Includes a degree route':'Degree route available','Includes a skills or training route':'Skills ya training route available'
+};
+function translate(key,language) {
+  if(language==='en' || !labels[key]) return key;
+  if(language==='hi') return labels[key];
+  return roman[key] || romanize(labels[key]);
+}
+
+Object.assign(exports,{translate});
+},
+"public/player.mjs":(exports,load)=>{
+const { icon } = load("public/icons.mjs");
+const { translate } = load("public/labels.mjs");
+function playerMarkup(language='en') {
+  const t=k=>translate(k,language);
+  return `<div class="player"><canvas id="lesson-canvas" width="960" height="500" aria-label="Animated lesson illustration"></canvas>
+    <div class="player-controls">
+      <button type="button" data-player="play" aria-label="Play or pause animation">${icon('play',15)} ${t('Play')}</button>
+      <input type="range" min="0" max="18" step=".1" value="0" data-player="seek" aria-label="Lesson position">
+      <span data-player-time>0:00 / 0:18</span>
+      <button type="button" data-player="voice" aria-pressed="false">${icon('volume',15)} ${t('Voice off')}</button>
+      <button type="button" data-player="download">${icon('download',15)} ${t('Video')}</button>
+    </div></div>`;
+}
+function mountPlayer(canvas, scenes, language) {
+  const ctx=canvas.getContext('2d'), parent=canvas.parentElement;
+  const play=parent.querySelector('[data-player=play]'), seek=parent.querySelector('[data-player=seek]');
+  const voice=parent.querySelector('[data-player=voice]'), download=parent.querySelector('[data-player=download]');
+  let position=0, playing=false, speaking=false, frame=0, last=0, sceneIndex=-1, recording=null, stream=null;
+  const locale=language==='en'?'en-IN':'hi-IN';
+  const t=k=>translate(k,language);
+  function rounded(x,y,w,h,r,fill) {
+    ctx.fillStyle=fill; ctx.beginPath(); ctx.roundRect(x,y,w,h,r); ctx.fill();
+  }
+  function wrap(text,x,y,maxWidth,lineHeight,maxLines) {
+    let line='',lines=[];
+    for(const word of text.split(/\s+/)) {
+      const test=line ? line+' '+word : word;
+      if (ctx.measureText(test).width>maxWidth && line) { lines.push(line); line=word; } else line=test;
+    }
+    if (line) lines.push(line);
+    lines.slice(0,maxLines).forEach((l,i)=>ctx.fillText(l+(i===maxLines-1 && lines.length>maxLines?'…':''),x,y+i*lineHeight));
+  }
+  function draw() {
+    const index=Math.min(2,Math.floor(position/6)), phase=(position%6)/6;
+    const g=ctx.createLinearGradient(0,0,960,500); g.addColorStop(0,'#282047'); g.addColorStop(1,'#49367e');
+    ctx.fillStyle=g;ctx.fillRect(0,0,960,500);
+    ctx.strokeStyle='#ffffff16';ctx.lineWidth=1;
+    for(let x=0;x<960;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,500);ctx.stroke();}
+    for(let y=0;y<500;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(960,y);ctx.stroke();}
+    rounded(32,28,158,34,17,'#6f56ba');ctx.fillStyle='#fff';ctx.font='700 15px Segoe UI, sans-serif';
+    ctx.fillText('LESSON 0'+(index+1)+' / 03',49,50);
+    ctx.fillStyle='#c7b7ff';ctx.font='600 18px Segoe UI, sans-serif';ctx.fillText(scenes[index].label.toUpperCase(),40,105);
+    ctx.save();ctx.globalAlpha=playing?Math.min(1,phase*7+.22):1;
+    ctx.fillStyle='#fff';ctx.font='700 38px Segoe UI, sans-serif';wrap(scenes[index].title,40,159,580,48,2);
+    ctx.fillStyle='#eee9ff';ctx.font='500 25px Segoe UI, sans-serif';wrap(scenes[index].text,40,270,575,36,5);ctx.restore();
+    const colors=['#b6a0ff','#80d9b0','#ffd38b'];
+    ctx.strokeStyle='#a18df4';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(786,128);ctx.lineTo(786,375);ctx.stroke();
+    for(let j=0;j<3;j++){
+      const y=112+j*106, shift=j===index?Math.sin(position*3)*3:0;
+      rounded(693+shift,y,188,72,16,j===index?colors[j]:'#554779');
+      rounded(706+shift,y+15,42,42,12,j===index?'#ffffffa0':'#6b5a93');
+      ctx.fillStyle=j===index?'#322455':'#ddd3ff';ctx.font='700 23px Segoe UI, sans-serif';
+      ctx.fillText(String(j+1),721+shift,y+44);
+      ctx.font='600 18px Segoe UI, sans-serif';ctx.fillText(t(['Idea','Example','Try'][j]),758+shift,y+43);
+    }
+    rounded(40,473,880,5,3,'#ffffff30');rounded(40,473,Math.max(4,880*position/18),5,3,'#b8a5ff');
+  }
+  function say(index) {
+    if (!speaking || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const speech=new SpeechSynthesisUtterance(scenes[index].title+'. '+scenes[index].text);
+    speech.lang=locale;window.speechSynthesis.speak(speech);
+  }
+  function update() {
+    seek.value=position;
+    parent.querySelector('[data-player-time]').textContent='0:'+String(Math.floor(position)).padStart(2,'0')+' / 0:18';
+    const index=Math.min(2,Math.floor(position/6));
+    if(index!==sceneIndex){sceneIndex=index;if(playing) say(index);}
+    draw();
+  }
+  function tick(time) {
+    if(!playing)return;
+    if(last) position=Math.min(18,position+(time-last)/1000);
+    last=time;update();
+    if(position>=18){stop();if(recording && recording.state==='recording')recording.stop();return;}
+    frame=requestAnimationFrame(tick);
+  }
+  function stop() {
+    playing=false;last=0;cancelAnimationFrame(frame);
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    play.innerHTML=icon('play',15)+' '+t('Play');
+  }
+  function start() {
+    if(position>=18)position=0;
+    playing=true;last=0;sceneIndex=-1;play.innerHTML=icon('pause',15)+' '+t('Pause');frame=requestAnimationFrame(tick);
+  }
+  play.onclick=()=>playing?stop():start();
+  seek.oninput=()=>{position=Number(seek.value);update();};
+  voice.onclick=()=>{
+    if(!('speechSynthesis' in window)){voice.textContent='Voice unavailable';return;}
+    speaking=!speaking;voice.setAttribute('aria-pressed',String(speaking));
+    voice.innerHTML=icon('volume',15)+' '+t(speaking?'Voice on':'Voice off');
+    if(speaking && playing)say(Math.min(2,Math.floor(position/6)));
+    else window.speechSynthesis.cancel();
+  };
+  download.onclick=()=>{
+    if(!canvas.captureStream || !window.MediaRecorder){download.textContent='Video unavailable';return;}
+    if(recording)return;
+    try {
+      stop();position=0;update();stream=canvas.captureStream(30);
+      const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));
+      if(!mime)throw new Error('WebM unavailable');
+      recording=new MediaRecorder(stream,{mimeType:mime});const chunks=[];
+      recording.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+      recording.onstop=()=>{
+        const url=URL.createObjectURL(new Blob(chunks,{type:'video/webm'}));
+        const a=document.createElement('a');a.href=url;a.download='careertrail-lesson.webm';a.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+        stream?.getTracks().forEach(t=>t.stop());stream=null;recording=null;
+        download.innerHTML=icon('download',15)+' '+t('Video');play.disabled=false;seek.disabled=false;
+      };
+      recording.start();download.textContent='Recording 18s…';play.disabled=true;seek.disabled=true;start();
+    } catch {stream?.getTracks().forEach(t=>t.stop());recording=null;download.textContent='Video unavailable';}
+  };
+  update();
+  return ()=>{stop();if(recording){recording.onstop=null;if(recording.state==='recording')recording.stop();}stream?.getTracks().forEach(t=>t.stop());};
+}
+
+Object.assign(exports,{playerMarkup,mountPlayer});
+}};const cache={};
+function load(id){if(cache[id])return cache[id];const exports={};cache[id]=exports;factories[id](exports,load);return exports;}
+load('public/offline-adapter.mjs').installOffline();load('public/app.mjs');})();</script></body></html>
